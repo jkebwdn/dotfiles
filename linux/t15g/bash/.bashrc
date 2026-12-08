@@ -11,6 +11,10 @@ unset magi_starship
 # ~/.bashrc
 #
 
+# Use the systemd-managed OpenSSH agent; never start one per shell.
+export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$UID}/ssh-agent.socket"
+unset SSH_AGENT_PID
+
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
