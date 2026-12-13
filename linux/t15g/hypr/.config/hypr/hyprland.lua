@@ -10,10 +10,10 @@
 ----------------------------------------------------------------
 
 hl.monitor({
-    output   = "eDP-1",
+    output   = "desc:California Institute of Technology 0x1500",
     mode     = "3840x2160@60.00",
     position = "0x0",
-    scale    = "2.00",
+    scale    = 2,
 })
 
 hl.monitor({
@@ -40,17 +40,11 @@ hl.config({
 ----------------------------------------------------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd('bash -c "wl-paste --watch cliphist store &"')
-
-    -- If you later enable hyprpolkitagent as a systemd user service,
-    -- this can be removed.
-    hl.exec_cmd("/usr/bin/hyprpolkitagent")
-
+    hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
     hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_STATE_HOME XDG_SESSION_ID XDG_SESSION_TYPE XDG_CURRENT_DESKTOP DISPLAY && systemctl --user start magi-hypridle.service")
     hl.exec_cmd("hyprmon")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("swaync")
-    hl.exec_cmd("~/.config/swaync/scripts/swaync-greeting.sh")
+    hl.exec_cmd("quickshell -c magi")
 end)
 
 
@@ -61,7 +55,12 @@ end)
 hl.config({
     general = {
         gaps_in     = 8,
-        gaps_out    = 20,
+        gaps_out = {
+                        top = 6,
+                        right = 18,
+                        bottom = 20,
+                        left = 18,
+                    },
         border_size = 2,
 
         col = {
@@ -169,36 +168,6 @@ hl.animation({
 
 
 ----------------------------------------------------------------
--- SWAYNC LAYER POLISH
-----------------------------------------------------------------
-
-hl.layer_rule({
-    name = "swaync-control-center",
-
-    match = {
-        namespace = "swaync-control-center",
-    },
-
-    blur         = true,
-    ignore_alpha = 0.08,
-    no_anim      = true,
-})
-
-
-hl.layer_rule({
-    name = "swaync-notification-window",
-
-    match = {
-        namespace = "swaync-notification-window",
-    },
-
-    blur         = true,
-    ignore_alpha = 0.12,
-    no_anim      = true,
-})
-
-
-----------------------------------------------------------------
 -- KEYBINDS
 ----------------------------------------------------------------
 
@@ -232,36 +201,48 @@ hl.bind(
 
 
 ----------------------------------------------------------------
--- SwayNC
+-- Notifications
 ----------------------------------------------------------------
 
 hl.bind(
     SUPER .. " + N",
-    hl.dsp.exec_cmd("swaync-client -t")
+    hl.dsp.exec_cmd("quickshell ipc -c magi call hub toggle notifications")
 )
 
 
 ----------------------------------------------------------------
--- Rofi
+-- MAGI applications and Settings
 ----------------------------------------------------------------
 
 hl.bind(
     SUPER .. " + SPACE",
-    hl.dsp.exec_cmd("rofi -show drun")
+    hl.dsp.exec_cmd("quickshell ipc -c magi call hub toggle apps")
 )
 
+-- Direct Emoji Hub route.
+hl.bind(
+    SUPER .. " + E",
+    hl.dsp.exec_cmd("quickshell ipc -c magi call hub toggle emoji")
+)
 
-----------------------------------------------------------------
--- MFTrunk - Connectivity Hub
-----------------------------------------------------------------
-
+-- First-party MAGI clipboard history; SUPER+V remains the floating toggle.
 hl.bind(
     SUPER .. " + C",
-    hl.dsp.exec_cmd(
-        "ghostty --title=MFTrunk -e /home/jkebwdn/.local/bin/mftrunk"
-    )
+    hl.dsp.exec_cmd("quickshell ipc -c magi call hub toggle clipboard")
 )
 
+
+----------------------------------------------------------------
+-- MAGI anchored surfaces
+----------------------------------------------------------------
+
+hl.bind(SUPER .. " + M", hl.dsp.exec_cmd("quickshell ipc -c magi call magi toggle controlcentre"))
+hl.bind(SUPER .. " + W", hl.dsp.exec_cmd("quickshell ipc -c magi call magi toggle wifi"))
+hl.bind(SUPER .. " + B", hl.dsp.exec_cmd("quickshell ipc -c magi call magi toggle bluetooth"))
+hl.bind(SUPER .. " + A", hl.dsp.exec_cmd("quickshell ipc -c magi call magi toggle audio"))
+hl.bind(SUPER .. " + T", hl.dsp.exec_cmd("quickshell ipc -c magi call magi toggle tray"))
+
+hl.bind(SUPER .. " + S", hl.dsp.exec_cmd("quickshell ipc -c magi call hub toggle settings"))
 
 ----------------------------------------------------------------
 -- FOCUS NAVIGATION
@@ -342,6 +323,32 @@ hl.bind(
         action = "toggle",
     })
 )
+
+-- MAGI Settings is a normal Quickshell desktop window. Match its stable title
+-- as well as Quickshell's process-wide app ID so shell layer surfaces are not
+-- affected by this rule.
+hl.window_rule({
+    name = "magi-settings-window",
+    match = {
+        class = "^org\\.quickshell$",
+        title = "^MAGI Settings$",
+    },
+    float = true,
+    center = true,
+    size = "940 720",
+})
+
+-- Clipboard is a normal focused-on-open window, without a keyboard grab.
+hl.window_rule({
+    name = "magi-clipboard-window",
+    match = {
+        class = "^org\\.quickshell$",
+        title = "^MAGI Clipboard$",
+    },
+    float = true,
+    center = true,
+    size = "540 660",
+})
 
 hl.bind(
     SUPER .. " + F",
@@ -523,3 +530,44 @@ hl.bind(
 --     SUPER .. " + Print",
 --     hl.dsp.exec_cmd("hyprshot -m window -c")
 -- )
+
+-- MAGI BOOTSTRAP v1 BEGIN
+do
+    local path = (os.getenv("XDG_DATA_HOME") or (os.getenv("HOME") .. "/.local/share")) .. "/magi/theme-orchestrator/hyprland/current/colors.lua"
+    local file = io.open(path, "r")
+    if file then file:close(); dofile(path) end
+end
+-- MAGI BOOTSTRAP v1 END
+
+-- hyprmon: managed monitor profile include
+do
+    local path = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr/hyprmon.lua"
+    local file = io.open(path, "r")
+    if file then
+        file:close()
+        require("hyprmon")
+    end
+end
+
+-- MAGI APPLICATION BACKGROUND BEGIN -- after operator rules/includes
+-- Fixed application-specific blur exclusions. No window opacity or generated include.
+do
+    local uuid = assert(io.open("/proc/sys/kernel/random/uuid", "r"))
+    magi_application_background = {
+        generation = assert(uuid:read("*l")),
+        rule = hl.window_rule({
+            name = "magi-ghostty-background-no-blur",
+            match = {class = "^com\\.mitchellh\\.ghostty$"},
+            enabled = false,
+            no_blur = true,
+        }),
+        thunar_rule = hl.window_rule({
+            name = "magi-thunar-background-no-blur",
+            match = {class = "^[Tt]hunar$"},
+            enabled = false,
+            no_blur = true,
+        }),
+    }
+    uuid:close()
+end
+-- MAGI APPLICATION BACKGROUND END

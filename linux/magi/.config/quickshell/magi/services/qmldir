@@ -1,0 +1,46 @@
+module MagiServices
+singleton Network 1.0 Network.qml
+singleton Settings 1.0 Settings.qml
+singleton Audio 1.0 Audio.qml
+singleton Battery 1.0 Battery.qml
+singleton Bluetooth 1.0 Bluetooth.qml
+singleton Brightness 1.0 Brightness.qml
+singleton MenuController 1.0 MenuController.qml
+singleton SettingsWindowState 1.0 SettingsWindowState.qml
+singleton AssetManager 1.0 AssetManager.qml
+singleton Media 1.0 Media.qml
+singleton QuickActions 1.0 QuickActions.qml
+singleton Notifications 1.0 Notifications.qml
+singleton Clipboard 1.0 Clipboard.qml
+singleton AirplaneMode 1.0 AirplaneMode.qml
+singleton Caffeine 1.0 Caffeine.qml
+singleton ActionConfirmation 1.0 ActionConfirmation.qml
+MediaController 1.0 MediaController.qml
+NotificationModel 1.0 NotificationModel.qml
+NotificationBackend 1.0 NotificationBackend.qml
+NotificationRecord 1.0 NotificationRecord.qml
+singleton Launcher 1.0 Launcher.qml
+singleton LauncherIcons 1.0 LauncherIcons.qml
+singleton ClockState 1.0 ClockState.qml
+singleton Calendar 1.0 Calendar.qml
+CalendarModel 1.0 CalendarModel.qml
+singleton Emoji 1.0 Emoji.qml
+singleton Hub 1.0 Hub.qml
+singleton Wallpaper 1.0 Wallpaper.qml
+singleton ThemeOrchestrator 1.0 ThemeOrchestrator.qml
+singleton Weather 1.0 Weather.qml
+
+singleton SurfaceOrigin 1.0 SurfaceOrigin.qml
+
+singleton Displays 1.0 Displays.qml
+
+singleton ApplicationAppearanceService 1.0 ApplicationAppearanceService.qml
+
+singleton GlobalBlurService 1.0 GlobalBlurService.qml
+
+singleton LockAuxiliary 1.0 LockAuxiliary.qml
+
+TrayModel 1.0 TrayModel.qml
+singleton TrayService 1.0 TrayService.qml
+
+AudioModel 1.0 AudioModel.qml
