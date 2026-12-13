@@ -21,9 +21,15 @@ Theme Orchestrator coordinates supported application palettes and appearance.
 
 ### macOS — Mac mini
 
-The [Mac mini configuration](macos/mac-mini/) uses Yabai and skhd for tiling and
-shortcuts, SketchyBar for the bar, and JankyBorders for window borders. Ghostty,
-Neovim and Fastfetch have their own macOS packages.
+The [Mac mini configuration](macos/mac-mini/README.md) uses OmniWM for Dwindle
+tiling, four numbered workspaces and keyboard shortcuts. OmniShell runs the
+user-owned, MAGI-inspired `magi` profile with an Everforest Dark Hard bar and
+a custom Wi-Fi and volume widget. Ghostty, Neovim and Fastfetch have their own
+macOS packages.
+
+The former Yabai, skhd, JankyBorders, SketchyBar and AeroSpace setups are
+retired. Git history preserves the previous configurations, including the
+Everforest fallback at `dc97406`.
 
 ### Windows — Dell Inspiron 7501
 
@@ -73,8 +79,9 @@ stow --target="$HOME" magi
 MAGI's package-local ignore rules keep documentation, development fixtures and
 agent files out of the deployment. See its
 [installation instructions](linux/magi/README.md#installation-and-development)
-for dependencies and session integration. Use the same Stow workflow from
-`macos/mac-mini` for selected macOS packages. Use
+for dependencies and session integration. The
+[Mac mini setup](macos/mac-mini/README.md#setup) documents the eight individual
+OmniWM links and the native login item. Use
 `stow --delete --target="$HOME" PACKAGE` from the relevant package directory to
 unlink a package before retiring it.
 
