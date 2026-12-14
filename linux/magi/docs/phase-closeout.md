@@ -1,15 +1,17 @@
 # Development and phase closeout
 
-`~/dotfiles` is the persistent production source of truth. Use an isolated worktree
-only when it improves safety; prefer a unique `/tmp/magi-<task>-<id>` root for ephemeral
-work. Do not accumulate `~/magi-phase*` or turn worktrees into archives.
+`~/dotfiles` is the persistent production source. Isolate only when useful.
+For Codex desktop worktrees use `~/.codex/worktrees/<name>/dotfiles` and attach
+the checkout to the existing project conversation. Never use a checkout as an archive.
 
 Before changing production, verify baseline/tracking synchronization and an empty
 index. Snapshot dirty/untracked operator state, including Settings, local Hyprland,
 application configs, icon artwork and symlink targets. Never normalize it implicitly.
-User authorization and accepted native checks carry across turns.
+Reuse accepted evidence while it applies. Keep approvals tied to their original
+scope. Historical approvals do not authorise new work.
 
-Closeout checklist:
+For documentation-only edits, check links, commands, scope, diff and Git status.
+For release or implementation closeout, apply the relevant steps below.
 
 - Run affected checks, then the canonical full matrix; distinguish PASS, genuine
   FAIL, specific ENVIRONMENT and intentional SKIPPED. Never trust a success marker
@@ -21,15 +23,14 @@ Closeout checklist:
 - Calculate exact A/M/D inventory; stage only an explicit allowlist. Never `git add .`
   or `git add -A`. Inspect cached check, names and stat. Exclude Settings and unrelated
   operator edits, including mixed-file Hyprland changes.
-- Commit reviewable changes. Fetch, verify only the expected commits are ahead and
-  none behind, then push normally. Never force push. If sandbox networking blocks
-  Git, use at most one guarded host helper with exact commit and divergence checks.
-- Verify tracking divergence 0 0, empty index and protected-state preservation.
-- **After accepted work is committed, pushed and synchronized, remove its development
-  worktree unless explicitly retained.** First prove HEAD merged, dirty/untracked
-  content redundant or recovered, and no active service/persistent reference uses
-  the path. Use `git worktree remove`; force only after explicit reconciliation.
-  Prune genuinely missing registrations and remove only fully merged phase branches.
+- Commit, access remotes or push only as separately authorised. Before an approved
+  push check divergence and the exact outgoing commits. Never force push.
+  Verify synchronization afterwards. Preserve intentional local divergence.
+- Before approved worktree removal, verify accepted work is committed, pushed and
+  synchronized. Prove HEAD merged, reconcile dirty, ignored and untracked files
+  and check active services and persistent references. Use Git worktree removal.
+  Preview stale metadata reconciliation separately. Never infer permission to
+  prune, force removal or delete branches from completion of a phase.
 - Remove safe temporary test/package/build roots after jobs finish. Preserve current
   runtime/rollback state and evidence needed for unresolved findings. Do not use
   home archives or blanket cache cleanup.

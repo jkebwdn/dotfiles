@@ -81,8 +81,9 @@ at the next login. Leave raw TPM device permissions unchanged.
 
 The [MAGI shortcut table](magi/README.md#shortcuts) records the ten current routes,
 including Super+A for Audio, Super+T for the non-persisting inline Bar Tray toggle,
-Super+Space for Apps and Super+S for Settings. Hub stays open across normal
-application clicks and closes explicitly with Escape after child interactions.
+Super+Space for Apps and Super+S for Settings. Apps, Clipboard and Emoji close when the compositor
+clears the search focus grab. Settings and Notifications use on-demand focus.
+Escape closes Hub after child interactions.
 
 Older shell references in research/checkpoints are historical; the current shell
 is MAGI. See [current documentation](magi/docs/README.md) for ownership and limitations
