@@ -6,7 +6,7 @@ Run from the MAGI project root:
 python3 tests/shared-status-surface/run.py
 ```
 
-Requires the existing Quickshell 0.3.1 runtime; no added dependencies. The
+Uses the project Quickshell runtime on `PATH` and Python 3. The
 runner stages a disposable copy of the current config under `/tmp`, loads the
 real SharedStatusSurface with dummy module bodies, uses the offscreen Qt backend
 and removes the temporary config/runtime after exit. It creates no native

@@ -1,11 +1,9 @@
 # Current status and next decisions
 
-Schema 22. Production is synchronized at `677ae12` after accepted Control Centre
-Pass 2. The authorized [Pass 3 candidate](review/controlcentre-settings-pass3.md)
-refines contextual help and inspector hierarchy only; runtime and preview geometry
-remain unchanged. Native review passed all six width/palette cases and the live
-page; review source is reversibly deployed. Commit and push gates remain pending.
-Do not begin Pass 4.
+Schema 22. The [Control Centre Pass 3 review](review/controlcentre-settings-pass3.md)
+passed all six size and palette cases and the live page check. Commit `d5a7870`
+records the accepted hierarchy and contextual help. Preview geometry and runtime
+behaviour are unchanged. No Pass 4 is authorised.
 
 Production includes the Bar/multi-output policy, Hub utilities, Control Centre and
 Settings ownership, shared tray/audio services, generic Bluetooth pairing/Agent1,
@@ -19,10 +17,8 @@ and NVIDIA available for application/game offload. Ghostty owns alpha, Hyprland 
 its blur, and MAGI retains precise panel regions. NVIDIA-primary and Discrete desktop
 experiments are rejected history, not planned architecture.
 
-Consolidation's guarded canonical-config placement and native readback passed;
-regression is complete and the operator approved one consolidation commit. Push remains
-a separate approval. Settings, audit evidence, monitor behavior and packages are
-preserved; GPU experiments remain closed.
+Canonical configuration placement and native readback passed. Preserve Settings,
+monitor behaviour and installed packages. Earlier approvals were phase-specific.
 
 Remaining decisions are bounded by evidence:
 
@@ -42,18 +38,17 @@ must not be inferred to be pending from those old records.
 
 The [Custom Image Bar item](review/bar-custom-image.md) is deployed and native visual
 acceptance has passed. The supplied AE86 follows Date at the currently saved 20px
-height, adjustable in Settings. Schema remains 22. One focused commit is authorized;
-push remains a separate operator approval. Preserve live Settings exactly.
+height, adjustable in Settings. Schema remains 22. Preserve live Settings exactly.
 
 Control Centre Decorative Image and the revised GIF artwork passed operator
-acceptance on 2026-11-09. The focused commit preserves current Settings exactly;
-push requires separate approval. Physical multi-output acceptance and native CPU
+acceptance on 2026-11-09. The focused change preserves Settings.
+Physical multi-output acceptance and native CPU
 measurement remain documented limitations. No additional decoration features are
 planned. See [review](review/controlcentre-image.md).
 
 ## Focus, picker and Settings grouping
 
-The synchronized decoration baseline is `771cf7c`. The bounded new candidate passed
+At the `771cf7c` decoration baseline, the focus and picker update passed
 103 checks with 0 FAIL / 0 UNKNOWN and four established environment limits. Native
 focus, picker and grouped-card acceptance passed on 2026-11-10. Three focused
 commits were approved and pushed; synchronization is verified at `eb19df4`. See [review and API evidence](review/focus-picker-settings.md).

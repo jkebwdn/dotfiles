@@ -102,8 +102,12 @@ tracked configuration unchanged. Live MAGI `settings.json` is operator-local,
 untracked and exact-ignored; schema **22** defaults come from the Settings code.
 See [generated-state ownership](linux/magi/docs/generated-state.md).
 
-Development worktrees are ephemeral: after accepted work is merged/pushed and
-synchronized, verify they contain no unique work, remove them and prune stale
-registrations. Do not retain permanent `magi-phase*` checkouts. Stage exact paths
+For a T15g restore, follow the [Linux package guide](linux/README.md) for the
+ChatGPT Wayland launcher and Thunar. Keep the operator's Xfconf preferences
+separate from Stow. See [MAGI recovery](linux/magi/README.md#settings-recovery)
+for migration backups and the limits of a source-only restore.
+
+Retire temporary worktrees only after approval and the merge, synchronization,
+unique-work and live-reference checks in the closeout guide. Do not retain permanent `magi-phase*` checkouts. Stage exact paths
 or hunks in MAGI workflows—never `git add .` or `git add -A`. See the
 [closeout checklist](linux/magi/docs/phase-closeout.md).

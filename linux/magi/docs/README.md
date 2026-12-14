@@ -1,13 +1,14 @@
 # MAGI documentation
 
 Current source of truth: `~/dotfiles/linux/magi`. Settings schema **22**.
-Post-0.57 consolidation reviews the accepted `e251450` baseline; it adds no feature.
+Control Centre Settings Pass 3 was accepted and committed at `d5a7870`.
+Earlier baselines and approvals in the review records apply to their own dates.
 Current capabilities include Audio routing, inline Tray toggling, authenticated
 Bluetooth pairing support, the curated lock themes and internal designer, and the evolved Bar/Hub/Settings.
 
 ## Current canonical documents
 
-- [Control Centre Settings hierarchy — Pass 3 candidate](review/controlcentre-settings-pass3.md)
+- [Control Centre Settings hierarchy — Pass 3 accepted](review/controlcentre-settings-pass3.md)
 
 - [Control Centre pass 2 and the shared UI roundness default — accepted](review/controlcentre-settings-pass2.md)
 
@@ -21,7 +22,7 @@ Bluetooth pairing support, the curated lock themes and internal designer, and th
 
 - [Accepted Appearance simplification and historical roundness audit](review/appearance-roundness.md)
 
-- [Hub focus, image picker and grouped Settings cards candidate](review/focus-picker-settings.md)
+- [Hub focus, image picker and grouped Settings cards — accepted](review/focus-picker-settings.md)
 
 - [Control Centre decorative image acceptance](review/controlcentre-image.md)
 
@@ -34,6 +35,8 @@ Bluetooth pairing support, the curated lock themes and internal designer, and th
 - [Historical acceptance index](history.md)
 - [Current architecture and service ownership](architecture/current-system.md)
 - [Canonical theme library and mapping](themes.md)
+- [Native lock and fingerprint acceptance](review/lock-fingerprint-production.md)
+- [Settings recovery and retention](../README.md#settings-recovery)
 - [Curated lock screen themes](review/lock-screen-themes.md)
 - [CAVA/ascii-splash support and ownership](review/terminal-visuals.md)
 - [Animated terminal fetch](terminal-fetch.md)

@@ -1,8 +1,15 @@
-# MAGI native authenticated-lock proof
+# MAGI native lock
 
-**Phase 4 accepted: one real single-output authenticated unlock passed.**
-Hyprlock remains production. Do not acquire a session lock or use a real password
-without explicit approval for that specific run. No live installation or routing change has been made.
+The native owner is the production lock. See [lock and fingerprint acceptance](../../docs/review/lock-fingerprint-production.md)
+and [security boundaries](../../docs/security.md) for current authentication,
+deployment and hardware limits. Live lock, password, installation and routing
+tests require explicit approval for the specific operation.
+
+## Historical proof and acceptance records
+
+The following checkpoints describe their original build and test environments.
+Earlier Hyprlock references and run commands do not describe current routing
+or authorise a live test. Phase 4 passed one real single-output unlock.
 
 [Phase 2](../../docs/design/lock-screen-phase2-protocol-proof.md) accepted the native
 Wayland owner. [Phase 3](../../docs/design/lock-screen-phase3-pam-proof.md) accepted

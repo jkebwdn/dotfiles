@@ -21,8 +21,9 @@ targets Quickshell 0.3.2 and Hyprland 0.57 Lua; Settings schema is **22**.
   overflow. Super+T toggles icons inline in the main-output Bar without saving the
   layout; if unplaced, they temporarily appear on the right. There are no Tray
   visibility modes or shortcut popup.
-- **Native secure lock:** the native owner and isolated PAM worker authorize unlock;
-  QML supplies presentation only, with configurable layout and display-only modules.
+- **Native secure lock:** the native owner validates an isolated PAM result or a
+  current fingerprint broker result. QML only presents the lock screen. See
+  [authentication and acceptance](docs/review/lock-fingerprint-production.md).
 - **MAGI Hub:** Apps, Clipboard, Notifications, Emoji and Settings in one retained host.
 - **Apps:** first-party XDG application discovery, search, list/grid views, hidden-app
   management and Ghostty terminal launches. Optional header artwork has shared masking
@@ -49,8 +50,9 @@ state. The physically separate selector can sit above or below the content, at a
 configurable vertical anchor. Different modes grow away from that stable anchor.
 Settings is a Hub mode, not a separate normal application window.
 
-Normal desktop/application clicks **keep Hub open**. Escape closes it after child
-popups, dialogs or drags have had first refusal. Direct mode routes open or switch
+Apps, Clipboard and Emoji use a compositor focus grab. Losing that grab closes
+the search Hub. Settings and Notifications take focus on demand. Escape closes
+Hub after child popups, dialogs or drags have had first refusal. Direct mode routes open or switch
 Hub; same-mode toggle commands can close it. F6 reaches the selector.
 
 Control Centre remains a separate status-cluster surface family; Calendar belongs to
@@ -95,7 +97,7 @@ Wallpaper retain their own settings. Theme and Icon Pack share Appearance;
 Status icon size belongs to Bar. Audio has the same border enable/colour/width
 and shared surface-roundness controls as Wi-Fi/Bluetooth. Schema **22** defaults
 are authoritative; live `settings.json` is operator-local, untracked and
-exact-ignored. Back up local preferences, backups and managed assets separately.
+exact-ignored. See [Settings recovery](#settings-recovery).
 
 ### Profile and weather
 
@@ -127,6 +129,27 @@ controls affect backgrounds, preserving text and icon opacity.
 Zen's CSS integration is generated; its workspace-native base colour still needs
 manual selection. Qt and hyprtoolkit application integration remain deferred.
 Wallpaper-derived palettes are not implemented.
+
+## Settings recovery
+
+Keep a verified copy of working preferences and managed artwork separately.
+Git and Stow cannot restore them. Before a schema upgrade or recovery of malformed
+content, `settings/persist.py` saves the original under
+`${XDG_STATE_HOME:-$HOME/.local/state}/magi/settings-backups/`. The key includes
+the original path and bytes. Ordinary current-schema saves do not provide a
+rolling undo history.
+
+For recovery, preserve the current file first. Check the selected snapshot's
+checksum, schema and asset references on a copy. Validate migration and review
+the resulting settings before any approved live replacement. Keep the original
+until the restored desktop is accepted.
+
+Review after accepted migrations. Protect referenced originals, known-good
+states, the first and last examples of each schema, and unresolved or malformed
+inputs. For routine history aim for the latest five distinct recovery points
+plus one per week for eight weeks. Review older points for unique changes and
+dependencies before proposing retirement. No automatic pruning. See
+[generated state](docs/generated-state.md) for the other recovery stores.
 
 ## Design and architecture
 
@@ -176,8 +199,8 @@ operator-local state and provision native services separately. See the [Linux gu
 ## Documentation and development
 
 `~/dotfiles` is the persistent source of truth. Use ephemeral worktrees when needed;
-remove completed worktrees after merge/push and synchronization, once unique work
-and protected state have been checked. Stage exact paths/hunks only—never
+retire them only with approval after synchronization and checks for unique work,
+live references and protected state. Stage exact paths/hunks only—never
 `git add .` or `git add -A`.
 
 - [Documentation index](docs/README.md) — canonical guides and historical phase evidence.
@@ -189,7 +212,7 @@ and protected state have been checked. Stage exact paths/hunks only—never
   evidenced daily-use polish. TTY login is accepted; Greeter is not active work.
 
 Historical design/acceptance records remain in the documentation index. Displays
-production completion, fingerprint, physical multi-monitor Tray acceptance and
+production completion, external-monitor lock and Tray acceptance and
 optional Bluetooth audio auto-switch remain deferred; they are not implied by the
 current shell capabilities.
 

@@ -2,13 +2,13 @@
 
 > Post-0.57 source/ownership review; native evidence and remaining limits are explicit.
 
-Canonical overview; synchronized production baseline `87b21fd` verified 2026-11-11.
+The Settings refinement baseline was `87b21fd`. Control Centre changes through
+Pass 3 are integrated. Approval notes in dated records are historical.
 The Bar/Wallpaper/roundness/CC-preview [Settings refinement](../review/settings-refinement.md)
 is accepted and pushed. The separate [accepted CC workflow pass 1](../review/controlcentre-settings-workflow.md)
 removes editor tabs, places contextual controls below the available catalogue and
 uses the preview for module ordering. Settings writers and runtime geometry remain
-unchanged. Native refinements are operator-accepted and one focused commit is
-authorized. Push requires separate approval.
+unchanged. Native refinements passed operator acceptance.
 Settings schema **22**. Source, tests and documentation live in `~/dotfiles/linux/magi`.
 The chronological [architecture journal](../architecture.md) and phase records are
 historical evidence, not instructions to deploy old candidates.
@@ -225,7 +225,7 @@ static Thunar-only exclusion handle implements shared blur participation; compos
 window opacity and global engine quality remain unchanged. Thunar's parent canvases
 paint alpha once; inactive GTK surfaces receive explicit backdrop rules.
 
-The [focus/picker/cards candidate](../review/focus-picker-settings.md) replaces the
+The [accepted focus, picker and cards change](../review/focus-picker-settings.md) replaces the
 visibility-long Exclusive claim with a search-only HyprlandFocusGrab. Its cleared
 signal dismisses the Hub; mapped keyboard policy is OnDemand, hidden is None.
 Selector and content share one registered window. Settings/Notifications keep their
@@ -297,9 +297,9 @@ are outside panel geometry. Preview presenters read live metadata but cannot dis
 actions. Suspend extends the existing confirmed system-action catalogue, with no
 default placement or independent backend. The operator accepted this refinement
 and synchronized it at `87b21fd`; schema remains 22. The separate workflow pass 1
-is also operator-accepted; its push gate remains separate.
+was accepted and committed at `93ef0da`.
 
-## Control Centre Settings hierarchy — Pass 3 candidate (2026-11-11)
+## Control Centre Settings hierarchy — Pass 3 accepted (2026-11-11)
 
 The inspector now orders Available controls, conditional selected inspector,
 Colours (Background/Border subheadings), Status Items, Roundness and Decorative
@@ -309,4 +309,4 @@ by existing cards, subheadings and roundness labels. Short labels plus contextua
 help are the preferred future Settings pattern, without a cross-page migration.
 Existing status fields still style the expanded shared status header; border
 colour/width still apply across menus. No runtime, geometry, field or schema change.
-See [Pass 3 ownership, evidence and review gate](../review/controlcentre-settings-pass3.md).
+Commit `d5a7870` records the [Pass 3 implementation and acceptance](../review/controlcentre-settings-pass3.md).
