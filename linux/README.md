@@ -20,17 +20,31 @@ monitor profiles and hyprpolkitagent for authentication prompts.
 - [`hyprland.lua`](t15g/hypr/.config/hypr/hyprland.lua) owns session startup,
   monitor configuration and shortcuts; review its hardware-specific values.
 
-Install the applications first and back up existing configuration. Preview selected
-packages before linking them into your home directory:
+Install the applications first and back up existing configuration. Check each
+Stow simulation before running the corresponding deployment command.
+
+**Before stowing ChatGPT**, check `~/.local/share/applications/chatgpt.desktop`.
+If it is a regular file, compare it with the [packaged launcher](t15g/chatgpt/.local/share/applications/chatgpt.desktop).
+Stop if they differ. Otherwise, move the original aside in the same directory
+before the dry run. If simulation, linking or validation fails, remove only the
+new Stow link if present and restore the original. Discard the temporary copy
+only after verifying the link target and file contents.
 
 ```bash
 cd ~/dotfiles/linux/t15g
 stow --simulate --verbose --target="$HOME" hypr ghostty nvim yazi
 stow --target="$HOME" hypr ghostty nvim yazi
+stow --simulate --verbose --no-folding --target="$HOME" chatgpt thunar
+stow --no-folding --target="$HOME" chatgpt thunar
 cd ~/dotfiles/linux
 stow --simulate --verbose --target="$HOME" magi
 stow --target="$HOME" magi
 ```
+
+Use `--no-folding` on fresh targets so Stow visits individual files even when
+parent directories are missing. Thunar keeps its managed shortcuts and actions
+(`accels.scm` and `uca.xml`). Xfconf owns the live `thunar.xml`, including sort
+preferences. The package ignore list preserves Stow 2.4.1's default exclusions.
 
 MAGI's ignore rules exclude development files from Stow. Its
 [installation guide](magi/README.md#installation-and-development) lists runtime
@@ -42,6 +56,26 @@ source. Live MAGI settings.json is untracked/exact-ignored, with schema 22 defau
 in code. Keep local preferences, backups, managed assets and generated state
 separately backed up. Native lock and managed Hypridle need separate provisioning;
 Stow alone does not install those services. See [ownership](magi/docs/generated-state.md).
+
+## ChatGPT on Wayland
+
+Follow [OpenAI's Arch Linux installation instructions](https://learn.chatgpt.com/docs/linux/linux-app).
+The Arch installer (`install-arch.sh`) selects the system architecture, configures
+the signed repository and prompts for a full system upgrade. On this T15g,
+`chatgpt-bin` uses the `[openai-chatgpt]` repository. Check that `/etc/pacman.conf`
+includes `/etc/pacman.d/openai-chatgpt.conf` and that package and database
+signature checks remain enabled. Future full system upgrades (`sudo pacman -Syu`)
+also update ChatGPT while the repository is enabled.
+
+The `chatgpt` Stow package supplies only the user desktop entry. MAGI and GIO
+use `Exec=chatgpt --ozone-platform=wayland %U` for a fresh launch. The desktop
+ID and URI associations stay intact. Compare the override with
+`/usr/share/applications/chatgpt.desktop` after upgrades for upstream changes.
+
+For TPM-backed device access, check `/dev/tpmrm0` and `id -nG`. On this setup
+udev grants the `tss` group access to the resource manager. If required, add
+the intended user with `sudo usermod -aG tss "$USER"` and pick up membership
+at the next login. Leave raw TPM device permissions unchanged.
 
 ## Shortcuts and status
 

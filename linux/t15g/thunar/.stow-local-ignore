@@ -1,0 +1,20 @@
+# A local list replaces GNU Stow 2.4.1's defaults. Keep those patterns intact.
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# Xfconf owns Thunar's live preferences, including sorting.
+^/\.config/xfce4/xfconf/xfce-perchannel-xml/thunar\.xml$
