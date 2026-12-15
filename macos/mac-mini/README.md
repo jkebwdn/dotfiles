@@ -2,6 +2,12 @@
 
 [OmniWM v0.9.0](https://github.com/OmniNull/OmniWM/releases/tag/v0.9.0) is the baseline for the window manager and the bundled OmniShell desktop interface. OmniWM handles Dwindle tiling, workspace navigation, window rules, and shortcuts. The user-owned `magi` profile uses Everforest Dark Hard and takes its design cues from MAGI.
 
+## Accepted desktop
+
+- **Menu Anywhere** opens with `⌘⌥M`. OmniWM's default `⌃⌥M` also works.
+- The full-width bar is 30 pt high. Its 24 pt clock, workspace and status containers sit 16 pt below the screen top. Tiled windows begin 72 pt from the top, leaving 32 pt below the containers. Side and bottom gaps are 32 pt, and inner gaps are 16 pt.
+- The three containers share opaque Everforest BG2 (`#374145`). Clock text and status icons use `#D3C6AA`. The active workspace marker and focus border use `#A7C080`.
+
 ## Configuration
 
 Paths are relative to `omniwm/.config/omniwm/`.
@@ -10,7 +16,7 @@ Paths are relative to `omniwm/.config/omniwm/`.
 | --- | --- |
 | `settings.luau` | Dwindle, four numbered workspaces, gaps, focus border, animations, and bar settings |
 | `init.luau` | Global shortcuts and Dwindle split rotation |
-| `shell/shell.luau` | Selects the `magi` profile |
+| `shell/shell.luau` | Selects the `magi` profile and applies its bar height and vertical offset |
 | `shell/magi/shell.luau` | Clock, workspaces, and status placement and widget options |
 | `shell/magi/lib/look.luau` | Styling hooks for the clock, workspace markers, and status icons |
 | `shell/magi/lib/tokens.luau` | Shared geometry, spacing, typography, and semantic colors |

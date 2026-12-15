@@ -25,10 +25,10 @@ function render(ctx)
     sound.onScroll = audio.scroll
     sound.help = omniwm.l10n("Volume")
 
-    return ui.row{
+    return ui.row{ gap = 0,
         ui.row{ h = t.controlHeight, pad = t.statusPad, gap = t.statusGap,
-            radius = t.controlRadius, fill = t.statusFill, network, sound },
-        ui.box{ w = t.edgeInset, h = 1 },
+            radius = t.controlRadius, fill = t.controlFill, network, sound },
+        ui.box{ w = t.edgeSpacer, h = 1 },
     }
 end
 

@@ -5,11 +5,11 @@ return require("./skin")({
     base = t.barHeight,
     size = { text = t.textSize, barSymbol = t.iconSize },
     clockBar = function(_, _)
-        return ui.row{
-            ui.box{ w = t.edgeInset, h = 1 },
-            ui.row{ h = t.controlHeight, pad = 9, radius = t.controlRadius, fill = t.clockFill,
+        return ui.row{ gap = 0,
+            ui.box{ w = t.edgeSpacer, h = 1 },
+            ui.row{ h = t.controlHeight, pad = 9, radius = t.controlRadius, fill = t.controlFill,
                 ui.text{ text = os.date("%H:%M  •  %d/%m/%y"), size = t.textSize,
-                    weight = "medium", color = "foreground" } },
+                    weight = "medium", color = t.controlForeground } },
         }
     end,
     wifiBar = function(_, state)
@@ -19,19 +19,15 @@ return require("./skin")({
         elseif not state.power or not state.connected then
             name = "wifi.slash"
         end
-        local tint = "mutedForeground"
-        if state.wired or state.connected then tint = "blue" end
         return ui.stack{ w = t.iconTarget, h = t.iconSlotHeight,
             radius = t.controlRadius, hover = "foreground/0.08",
-            ui.symbol{ name = name, size = t.iconSize, weight = "medium", color = tint } }
+            ui.symbol{ name = name, size = t.iconSize, weight = "medium", color = t.controlForeground } }
     end,
     volumeBar = function(_, state)
-        local tint = "blue"
-        if state.muted then tint = "mutedForeground" end
         return ui.stack{ w = t.iconTarget, h = t.iconSlotHeight,
             radius = t.controlRadius, hover = "foreground/0.08",
             ui.symbol{ name = state.symbol or "speaker.slash", size = t.iconSize,
-                weight = "medium", color = tint } }
+                weight = "medium", color = t.controlForeground } }
     end,
     workspaceMarker = function(_, workspace)
         local active = workspace.focused
@@ -54,11 +50,11 @@ return require("./skin")({
         return { item = t.iconSlotHeight }
     end,
     workspaceGroup = function(_, pills)
-        pills.h = t.workspaceHeight
+        pills.h = t.controlHeight
         pills.pad = t.workspacePad
         pills.gap = t.workspaceGap
-        pills.radius = t.workspaceRadius
-        pills.fill = t.workspaceFill
+        pills.radius = t.controlRadius
+        pills.fill = t.controlFill
         return ui.row(pills)
     end,
 })

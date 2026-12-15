@@ -9,7 +9,6 @@ return {
     },
     workspaceBar = {
         position = "overlappingMenuBar",
-        height = 30,
         fullWidth = true,
         reserveLayoutSpace = false,
         transparentBackground = true,

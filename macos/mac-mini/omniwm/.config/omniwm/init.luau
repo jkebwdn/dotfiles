@@ -19,6 +19,7 @@ for index = 1, 4 do
 end
 
 wm.keymap.set("Command+Return", wm.act.openApp("com.mitchellh.ghostty"))
+wm.keymap.set("Command+Option+M", wm.cmd.openMenuAnywhere())
 wm.keymap.set("Command+Shift+F", wm.cmd.toggleFocusedWindowFloating())
 wm.keymap.set("Command+Shift+B", wm.cmd.balanceSizes())
 wm.keymap.set("Command+Option+F", wm.cmd.toggleNativeFullscreen())

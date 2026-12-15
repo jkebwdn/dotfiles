@@ -1,4 +1,6 @@
 -- Mac mini · OmniWM pilot. Keep native Spaces to one normal desktop when practical.
+local bar = require("./shell/magi/lib/tokens")
+
 return {
     general = {
         defaultLayoutType = "dwindle",
@@ -9,7 +11,12 @@ return {
     gaps = {
         size = 16,
         fullscreenUsesOuterGaps = true,
-        outer = { left = 32, right = 32, top = 64, bottom = 32 },
+        outer = {
+            left = bar.edgeInset,
+            right = bar.edgeInset,
+            top = bar.controlTopInset + bar.controlHeight + bar.edgeInset,
+            bottom = bar.edgeInset,
+        },
     },
     borders = {
         enabled = true,
@@ -26,7 +33,7 @@ return {
     workspaceBar = {
         enabled = true,
         position = "overlappingMenuBar",
-        height = 30,
+        height = bar.barHeight,
         fullWidth = true,
         reserveLayoutSpace = false,
         transparentBackground = true,
