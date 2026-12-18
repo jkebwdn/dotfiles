@@ -1261,3 +1261,13 @@ help are the preferred future Settings pattern, without a cross-page migration.
 Existing status fields still style the expanded shared status header; border
 colour/width still apply across menus. No runtime, geometry, field or schema change.
 See [Pass 3 ownership, evidence and review gate](review/controlcentre-settings-pass3.md).
+
+## 2026-12-18 — Retire ascii-splash
+
+Remove the optional adapter, built-in palette approximation and launch function.
+Keep CAVA's existing next-launch contract. The two targets recorded the same Bash
+block. Under the ownership lock, validate the old receipts and source identity,
+detach the retired target and refresh only the CAVA bootstrap record against the
+shorter canonical block. Retire only manifest-verified, journal-listed output and
+the corresponding activation entries. Preserve user preferences and unrelated
+generations. No Settings migration or replacement application enrollment.

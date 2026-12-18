@@ -7,7 +7,7 @@ behaviour are unchanged. No Pass 4 is authorised.
 
 Production includes the Bar/multi-output policy, Hub utilities, Control Centre and
 Settings ownership, shared tray/audio services, generic Bluetooth pairing/Agent1,
-detached application launching, wallpaper, Theme Orchestrator, terminal visuals and
+detached application launching, wallpaper, Theme Orchestrator, optional CAVA colours and
 NERV fetch. Curated lock themes and production fingerprint/password unlock are
 accepted, including internal suspend/resume. The internal designer remains available
 only through its developer gate. Greeter is not on the active roadmap; TTY login stays.

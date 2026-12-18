@@ -28,7 +28,7 @@ SettingsUI.SettingsPage {
         return ({magi:"preferences-desktop-theme",hyprland:"preferences-desktop-display",
             ghostty:"com.mitchellh.ghostty",gtk:"org.xfce.thunar",zen:"zen-browser",
             yazi:"yazi",neovim:"nvim",starship:"utilities-terminal",fastfetch:"utilities-terminal",
-            btop:"btop",cava:"multimedia-volume-control","ascii-splash":"utilities-terminal"})[id] || "application-x-executable"
+            btop:"btop",cava:"multimedia-volume-control"})[id] || "application-x-executable"
     }
     maximumBodyWidth: 1100
     title: "Appearance"

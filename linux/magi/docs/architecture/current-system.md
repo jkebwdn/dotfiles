@@ -64,11 +64,10 @@ per output. External service state is not serialized into Settings.
 | `LockAuxiliary`, `lock_auxiliary.py` | Display-only weather/media snapshots | Private auxiliary state and bounded artwork cache | Shell publisher; native lock consumes snapshots |
 | `native/lock` | Session lock ownership, native input, credential lifetime, PAM outcome | Deployed package and runtime lock state | Native owner alone authorizes unlock; QML cannot |
 
-Optional terminal visuals use the same publisher and activation coordinator.
-CAVA receives generated semantic colours via an anonymous launch configuration;
-ascii-splash receives a nearest built-in theme argument. Guarded static Bash hooks
-leave behavioral config untouched, with next-launch semantics and missing-state
-fallback. Neither app is a dependency. See [support details](../review/terminal-visuals.md).
+The optional CAVA target uses the same publisher and activation coordinator.
+Its guarded Bash hook combines generated semantic colours with the user's settings
+in an anonymous launch configuration. Missing colour data or explicit arguments
+preserve native launch behaviour. See [support details](../review/terminal-visuals.md).
 
 ## Current interaction contracts
 
@@ -194,7 +193,7 @@ Native readback confirms unchanged 4K/60 Hz/scale 2, zero config errors and Live
 activation. The earlier monitor audit remains evidence, not a live dependency.
 
 Theme targets are MAGI, Hyprland borders, Ghostty, GTK/Thunar, Zen, Yazi/yatline,
-Neovim, Starship, Fastfetch, btop, CAVA and ascii-splash. Both border activation and
+Neovim, Starship, Fastfetch, btop and CAVA. Both border activation and
 the independent appearance/blur controls accept audited stable Hyprland 0.56/0.57
 Lua releases, with instance/configuration/readback guards and fail-closed unknown
 versions. Current generation/publication errors take precedence over an older

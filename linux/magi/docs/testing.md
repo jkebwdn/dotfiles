@@ -75,8 +75,8 @@ full workstation/plugin behavior still require the operator smoke gate.
 `runtime-visual/run:quality.qml` covers Phase 16 keyboard/focus rendering, Wi-Fi
 accessible labels and notification idle/expiry lifecycle without a live notification bus.
 
-`theme-orchestrator/visuals` covers optional CAVA/ascii-splash discovery, all 26
-palette payloads, native parser/theme validation when installed, guarded launch
+`theme-orchestrator/visuals` covers optional CAVA discovery, the sole Bash hook,
+retired-target rejection, all 26 gradients, native parser validation when installed, launch
 fallbacks and behavior/source preservation across enrollment round-trips.
 
 `fetch/run` covers the read-only animated terminal fetch, deterministic geometry
