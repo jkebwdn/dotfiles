@@ -19,6 +19,7 @@ this bounded source/runtime review; it is not a security certification.
 | P2 | No reduced-motion policy; some semantic-role text contrast is weak | Requires explicit accessibility/visual choices, not silent palette or animation changes. |
 | P2 | Audio grouping can fall back to application.name | Same-name apps can share a row. Revisit only with observed metadata collisions. |
 | P2 | Authenticated Bluetooth PIN/passkey hardware and physical multi-monitor Tray coverage are incomplete | Preserve application-scoped Agent1 and native menus; synthetic tests are not complete hardware proof. |
+| P3 | Wi-Fi password accessibility label reads network.name while the network is null (WifiAuthentication.qml line 28). | Review the label during network teardown separately from the image picker crash. Preserve the accessible name when a network is selected. |
 | P3 | Some QML harnesses duplicate fixture/stub setup or transform fixture source | Retain distinct behavioral coverage; consolidate only with evidence that isolation and assertion strictness survive. |
 | P3 | Native lock README is a chronological proof/deployment log with old headers | Current architecture/security/testing docs take precedence. Old commands and package references are historical, never installation authority. |
 | P4 | Hover disclosure, weather semantic artwork, depth-mask import and rounded-edge pixelation need separate review | No visual redesign here. Pixelation cause is unproven; existing corners were accepted. |

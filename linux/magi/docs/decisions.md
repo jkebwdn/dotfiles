@@ -1271,3 +1271,21 @@ detach the retired target and refresh only the CAVA bootstrap record against the
 shorter canonical block. Retire only manifest-verified, journal-listed output and
 the corresponding activation entries. Preserve user preferences and unrelated
 generations. No Settings migration or replacement application enrollment.
+
+## Settings image picker lifetime
+
+2026-12-21, Quickshell 0.3.2-1.1 and Qt 6.12.1. The crash report and local
+core agree on an invalid virtual call in `QQuickPlatformFileDialog::selectFile`
+during `onShow`, before import. The installed build passed its Qt compatibility
+check. An isolated QtQuick [FileDialog](https://doc.qt.io/qt-6/qml-qtquick-dialogs-filedialog.html)
+with `Popup.Item` reproduced SIGSEGV when reused across destroyed windows,
+including after Cancel. Its internal popup died with the old window while the
+retained platform helper survived. Reopening on the same window worked.
+The crash log records Hub layer changes but lacks an object destruction trace.
+
+Parent the dialog to its actual window and keep one reusable chooser there.
+Recreating it on each click accumulated hidden Qt popups until window teardown.
+The singleton keeps the last folder, errors and request ID. Accepted imports
+survive page closure and only a matching result updates the latest Bar or
+Control Centre descriptor. Profile and icon-pack selectors have separate owners.
+The existing [asset and rendering contract](review/bar-custom-image.md) stands.

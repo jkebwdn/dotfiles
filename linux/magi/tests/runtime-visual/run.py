@@ -123,6 +123,9 @@ QtObject {
         static = QImage(24, 24, QImage.Format.Format_RGBA8888)
         static.fill(QColor(20, 40, 60, 128))
         static.save(str(config/'static-alpha.png'))
+        # A different two-frame animation with the same dimensions and bounds.
+        gif = (config/'alpha.gif').read_bytes()
+        (config/'second.gif').write_bytes(gif.replace(b'\xff\x00\x00', b'\x00\xff\x00', 1))
         env['MAGI_BAR_IMAGE_TEST_CAPTURE'] = str(stage)
     if len(sys.argv) > 1 and sys.argv[1] == 'controlcentre-image.qml':
         from PyQt6.QtGui import QImage, QColor

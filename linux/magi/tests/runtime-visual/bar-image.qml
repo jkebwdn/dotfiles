@@ -139,7 +139,25 @@ ShellRoot {
                 tryVerify(() => root.imported !== null)
                 configure(root.imported, 32, true); tryVerify(() => image.barVisible)
                 verify(image.presenter.playing)
-                configure(null, 32, true); wait(30)
+                const firstGif = root.imported
+                root.imported = null
+                Services.AssetManager.importBarImage(Qt.resolvedUrl("second.gif"))
+                tryVerify(() => root.imported !== null)
+                verify(root.imported.id !== firstGif.id)
+                const liveImage = visual(bar.contentItem, "barCustomImage")
+                const sources = [image, preview.presenter, liveImage, visual(otherBar.contentItem, "barCustomImage")]
+                for (const gif of [root.imported, firstGif, root.imported]) {
+                    configure(gif, 32, true)
+                    for (const view of sources) {
+                        tryVerify(() => view.barVisible && view.presenter.source.toString() === Services.AssetManager.assetUrl(gif.id))
+                        compare(view.presenter.frameCount, 2)
+                        verify(view.presenter.playing)
+                    }
+                }
+                const frame = liveImage.presenter.currentFrame
+                tryVerify(() => liveImage.presenter.currentFrame !== frame)
+                configure(null, 32, true)
+                for (const view of sources) tryVerify(() => !view.presenter && !view.barVisible)
                 verify(!image.barVisible); compare(image.width, 0)
                 if (Quickshell.env("MAGI_BAR_IMAGE_SOURCE")) {
                     root.imported = null

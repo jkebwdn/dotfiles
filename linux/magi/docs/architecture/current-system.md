@@ -231,8 +231,10 @@ signal dismisses the Hub; mapped keyboard policy is OnDemand, hidden is None.
 Selector and content share one registered window. Settings/Notifications keep their
 on-demand lifecycle, and search/query behavior is unchanged. Native Hub focus
 acceptance and picker/card review passed on 2026-11-10. The retained
-Settings image picker explicitly parents Qt's in-window file
-dialog; shared SettingsSection cards add hierarchy without changing navigation,
+Settings image picker owns pending asset imports. Each Qt in-window dialog
+belongs to the requesting backing window and can only be reopened on that
+same window. See [picker lifetime](../decisions.md#settings-image-picker-lifetime).
+Shared SettingsSection cards add hierarchy without changing navigation,
 schema, asset storage or theme semantics.
 
 ## Custom Image Bar

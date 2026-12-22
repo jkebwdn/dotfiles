@@ -24,6 +24,9 @@ Native acceptance on 2026-12-22 confirmed [workspace enumeration](quickshell-ref
 on a cold start without a reload. All three numbered labels were present in the
 first sample. The settled strip highlighted workspace 3, matching Hyprland.
 
+The [window-scoped image pickers](decisions.md#settings-image-picker-lifetime)
+passed private review and live acceptance.
+
 Remaining decisions are bounded by evidence:
 
 1. Complete Displays 10C.2B and physical external-monitor lock/Tray acceptance only

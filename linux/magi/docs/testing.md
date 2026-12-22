@@ -214,6 +214,17 @@ The operator accepted the revised GIF artwork and tests on 2026-11-09. This
 operator acceptance is separate from the automated results above; physical
 multi-output and native CPU measurements are not claimed.
 
+## Image picker lifecycle
+
+Run `settings/image-picker`, `settings/assets`, `runtime-visual/run:bar-image.qml`
+and `runtime-visual/run:controlcentre-image.qml`. The picker case uses real Qt
+windows, including destruction during selection and an accepted import, a
+second cold process and byte checks. The Bar case swaps two animated assets
+across preview and outputs, replaces static artwork and clears the loader.
+WebP coverage depends on Qt reader support. For native review use private
+Settings and assets, cancel, recreate the host, reopen both pickers and
+check continuing animation, transparency and replacement after closing Settings.
+
 ## Hub focus, picker and Settings cards candidate
 
 `hub/run` covers simulated grab-clear dismissal alongside existing real Qt search
