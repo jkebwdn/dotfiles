@@ -7,6 +7,7 @@ import "../../.config/quickshell/magi/components/bar" as BarUI
 import "../../.config/quickshell/magi/components/hub" as HubUI
 import "../../.config/quickshell/magi/components/settings" as UI
 import "../../.config/quickshell/magi/services" as Services
+import "../../.config/quickshell/magi/theme" as Theme
 ShellRoot {
     id: test
     QtObject { id: internal; property string name: "eDP-1"; property int width: 1920; property int height: 1080; property real scale: 2; property var monitor: ({activeWorkspace:{id:1}}) }
@@ -24,6 +25,7 @@ ShellRoot {
     BarUI.BarFleet { id: fleet; screens: [internal] }
     HubUI.HubWindow { id: hub; readyToOpen: !fleet.hubBar || fleet.hubBar.settingsReady; previewSurface: fleet.hubBar ? fleet.hubBar.activeCombinedRegion : null }
     FloatingWindow { id: settings; visible: false; implicitWidth: 1000; implicitHeight: 850; UI.SettingsContent { id: settingsContent; anchors.fill: parent } }
+    UI.BarModulePreview { id: preview; moduleId: "workspaces" }
     Timer { id: finish; interval: 100; onTriggered: Qt.quit() }
     QtObject { id: trayFixture; property string id: "synthetic"; property string title: "Synthetic background app"; property string icon: ""; property int status: 1; property bool hasMenu: false; property int calls: 0; function activate() { calls++ } }
     TestCase {
@@ -100,12 +102,69 @@ ShellRoot {
             checkStrip(internal, [1,2], 1)
             console.log("Workspace startup PASS")
         }
+        function checkWorkspaceColours() {
+            const live = bar(internal)
+            const strip = findChild(live.contentItem, "workspaceStrip")
+            const before = Services.Settings.data
+            const visual = before.bar.visual
+            const opacity = before.applicationAppearance
+            tryCompare(strip, "implicitWidth", 56)
+            const size = strip.implicitWidth
+            const radius = strip.radius
+            function apply(style) {
+                Services.Settings.setValue("bar", "visual", Object.assign({}, visual, {statusPills:style}))
+                compare(strip.color, live.clockAnchor.color)
+                compare(strip.color, live.dateAnchor.color)
+                compare(preview.presenter.color, strip.color)
+                compare(strip.radius, radius)
+                compare(strip.implicitWidth, size)
+            }
+            for (const palette of ["nord", "one-light"]) {
+                Services.Settings.setTheme(palette)
+                tryCompare(Theme.Theme, "effectiveTheme", palette)
+                apply(visual.statusPills)
+                compare(strip.color, Theme.Theme.surface)
+                compare(strip.inactiveInk, Theme.Theme.muted)
+                apply({enabled:true, role:"muted", opacity:1})
+                verify(Theme.Theme.contrast(strip.color, strip.inactiveInk) >= 3)
+                compare(preview.presenter.inactiveInk, strip.inactiveInk)
+                const custom = {enabled:true, role:"overlay", opacity:0.45}
+                apply(custom)
+                compare(strip.color, Qt.alpha(Theme.Theme.overlay, 0.45))
+                Services.Settings.setValue("applicationAppearance", "managed", true)
+                Services.Settings.setValue("applicationAppearance", "backgroundOpacity", 0.7)
+                apply(custom)
+                compare(strip.color, Qt.alpha(Theme.Theme.overlay, 0.7))
+                for (const active of [two, one]) {
+                    internal.monitor = {activeWorkspace:active}
+                    for (const cell of pills(internal))
+                        tryCompare(cell, "color", cell.modelData.id === active.id ? Theme.Theme.accent : Qt.rgba(0,0,0,0))
+                }
+                apply(Object.assign({}, custom, {opacity:0}))
+                compare(strip.color.a, 0)
+                apply(Object.assign({}, custom, {enabled:false}))
+                compare(strip.color.a, 0)
+                Services.Settings.setValue("applicationAppearance", "managed", opacity.managed)
+                Services.Settings.setValue("applicationAppearance", "backgroundOpacity", opacity.backgroundOpacity)
+                apply(custom)
+                const modules = Object.assign({}, before.bar.modules, {clock:{backgroundRole:"blue", backgroundShade:0.2}})
+                Services.Settings.setValue("bar", "modules", modules)
+                compare(live.clockAnchor.itemBackground, Theme.Theme.barItemBackground("clock"))
+                verify(live.clockAnchor.itemBackground !== strip.color)
+                compare(strip.color, live.dateAnchor.color)
+                Services.Settings.setValue("bar", "modules", before.bar.modules)
+                apply(visual.statusPills)
+                compare(strip.color, Theme.Theme.surface)
+            }
+            Services.Settings.setTheme(before.appearance.theme)
+        }
         function test_lifecycle() {
             try {
             console.log("10B started")
             Services.Bluetooth.connectedCount=1;Services.Bluetooth.available=true;Services.Bluetooth.enabled=true
             pause();checkCount(1);compare(fleet.mainScreen,internal)
             checkWorkspaceStartup()
+            checkWorkspaceColours()
             capture(findChild(bar(internal).contentItem,"captureRoot"),"top-no-inset")
             fleet.screens=[internal,external];pause();checkCount(1)
             Services.Settings.setValue("bar","externalDisplays",true);pause();checkCount(2)

@@ -287,7 +287,9 @@ is superseded by the explicitly approved default model, not silently renamed.
 Bar uses one contextual page, with separate Layout/Available cards, the selected
 item inspector immediately below Available items, Behaviour, Roundness and persistent
 Global options. Global Bar background and Status items use collapsed disclosures,
-in that order. Nullable item backgrounds
+in that order. Inactive workspaces and the preview share the status background
+through `Theme.statusPillBackground`. Active and hovered cells keep their own
+fills. The workspace override is radius-only. Nullable item backgrounds
 use explicit inheritance toggles; accent foregrounds retain their non-null role
 semantics. Appearance's shared surface slider has no inheritance UI; its existing
 null fallback remains untouched until deliberate editing. Wallpaper scans on page

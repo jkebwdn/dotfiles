@@ -134,7 +134,8 @@ PanelWindow {
         delegate: PaintedBlurRegion {
             required property var modelData
             target: modelData.item
-            painted: MagiTheme.Theme.barVisual.statusPills.enabled || modelData.modelData === "workspaces"
+            painted: modelData.modelData === "workspaces" ? MagiTheme.Theme.statusPillBackground.a > 0
+                : MagiTheme.Theme.barVisual.statusPills.enabled
             cornerRadius: MagiTheme.Theme.barPillRadius
         }
     }

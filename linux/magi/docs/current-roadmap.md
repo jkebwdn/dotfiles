@@ -25,6 +25,7 @@ on a cold start without a reload. All three numbered labels were present in the
 first sample. The settled strip highlighted workspace 3, matching Hyprland.
 
 The [window-scoped image pickers](decisions.md#settings-image-picker-lifetime)
+and [shared inactive workspace background](testing.md#workspace-colours)
 passed private review and live acceptance.
 
 Remaining decisions are bounded by evidence:

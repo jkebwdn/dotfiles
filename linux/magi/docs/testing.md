@@ -34,6 +34,14 @@ occupied workspaces. Start fresh isolated Quickshell processes with the real
 Hyprland adapter and no production service owners. Check reload separately.
 A reload or workspace creation can mask the cold-start failure.
 
+### Workspace colours
+
+`phase10b/run` compares the real strip on simulated outputs with clock, date
+and the Settings presenter. It exercises Nord and One Light, custom role,
+contrast, managed and local opacity, disabled backgrounds, isolated item shades,
+reset, dimensions and active transitions. `phase12g/run` checks the shared
+surface and blur bindings. Keep the independent cold-start tests above.
+
 ## Complete offline matrix
 
 ```sh

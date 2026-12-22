@@ -88,6 +88,21 @@ with tempfile.TemporaryDirectory(prefix='magi-roundness-equivalence-') as tempor
                     # A new Settings help glyph has no effect on existing runtime roles.
                     checked += 1; settings_resources.append(str(rel))
                     continue
+                if str(rel) == prefix+'plugins/bar/workspaces/Workspaces.qml':
+                    expected = expected.replace(
+                        b'color: MagiTheme.Theme.surfaceBackground(MagiTheme.Theme.surface)',
+                        b'color: MagiTheme.Theme.statusPillBackground\n'
+                        b'    readonly property color inactiveInk: color.a === 0 || MagiTheme.Theme.barVisual.statusPills.role === "surface"\n'
+                        b'        ? MagiTheme.Theme.muted\n'
+                        b'        : MagiTheme.Theme.legibleInk(Qt.tint(MagiTheme.Theme.surface, color), MagiTheme.Theme.muted)')
+                    expected = expected.replace(
+                        b'                        : MagiTheme.Theme.muted',
+                        b'                        : mouseArea.containsMouse ? MagiTheme.Theme.muted : root.inactiveInk')
+                if str(rel) == prefix+'components/bar/Bar.qml':
+                    expected = expected.replace(
+                        b'painted: MagiTheme.Theme.barVisual.statusPills.enabled || modelData.modelData === "workspaces"',
+                        b'painted: modelData.modelData === "workspaces" ? MagiTheme.Theme.statusPillBackground.a > 0\n'
+                        b'                : MagiTheme.Theme.barVisual.statusPills.enabled')
                 if str(rel) == prefix+'components/bar/BarFleet.qml':
                     # Only the startup request changed. Still compare the whole fleet.
                     expected = expected.replace(
