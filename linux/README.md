@@ -74,11 +74,9 @@ official release (e.g. `0.3.2-2`) replaces the local build during a normal
 `pacman -Syu`. Recheck compatibility before restarting the unlocked session's
 MAGI instance.
 
-If only the active workspace appears after startup, check `hyprctl -j workspaces`.
-With Quickshell 0.3.2, the Bar can receive workspace names before their IDs.
-Use Super plus an unused number to open a temporary workspace, then switch
-back. This refreshes the list without restarting MAGI. Avoid Shift, which
-moves the focused window.
+If only the active workspace appears after startup, compare the strip with
+`hyprctl -j workspaces` and `hyprctl -j monitors` before reloading or creating
+a workspace. Either action can mask a [cold-start regression](magi/docs/testing.md#workspace-initialisation).
 
 ## ChatGPT on Wayland
 

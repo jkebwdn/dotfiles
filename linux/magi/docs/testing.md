@@ -19,6 +19,21 @@ regression coverage, not frozen historical UI contracts. Preserve old-schema
 migration inputs; current-output assertions use current defaults and the independent
 `tests/settings/expected-current.cjs` expectation helper.
 
+### Workspace initialisation
+
+Run `--only phase10b/run --only visual/state`. The offscreen fleet shares a
+Hyprland test adapter. It exercises overlapping startup requests, both metadata
+orders, repeat notifications, removal, renaming and output changes with the
+production strip. `phase14a/fleet`, `phase10c1/run` and `displays/run` share
+the fleet harness.
+
+For native acceptance compare each enabled strip with a stable snapshot of
+`hyprctl -j workspaces` (positive IDs and numeric names, sorted by ID) and
+the corresponding active ID from `hyprctl -j monitors`. Include multiple
+occupied workspaces. Start fresh isolated Quickshell processes with the real
+Hyprland adapter and no production service owners. Check reload separately.
+A reload or workspace creation can mask the cold-start failure.
+
 ## Complete offline matrix
 
 ```sh

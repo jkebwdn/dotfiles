@@ -20,6 +20,10 @@ experiments are rejected history, not planned architecture.
 Canonical configuration placement and native readback passed. Preserve Settings,
 monitor behaviour and installed packages. Earlier approvals were phase-specific.
 
+Native acceptance on 2026-12-22 confirmed [workspace enumeration](quickshell-reference.md#workspace-startup)
+on a cold start without a reload. All three numbered labels were present in the
+first sample. The settled strip highlighted workspace 3, matching Hyprland.
+
 Remaining decisions are bounded by evidence:
 
 1. Complete Displays 10C.2B and physical external-monitor lock/Tray acceptance only

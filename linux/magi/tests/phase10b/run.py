@@ -27,10 +27,18 @@ with tempfile.TemporaryDirectory(prefix='magi-10b-') as temporary:
  s=s[:a]+'''    property int exclusiveZone: fullSurface ? geometry.reservation : 0
     property bool topReserved: !bottomBar
 '''+s[b:];p.write_text(s)
- p=config/'components/bar/BarFleet.qml';s=p.read_text().replace('screen: modelData','outputScreen: modelData\n            implicitWidth: modelData.width\n            implicitHeight: modelData.height');s=s.replace('Hyprland.refreshWorkspaces()', '').replace('    IdleInhibitor { enabled: Services.Caffeine.requested && !!root.mainBar; window: root.mainBar }','');p.write_text(s)
- # monitorFor expects real QScreenInfo. Keep workspace production content and
- # inject a name-matched monitor in the fixture instead of compositor IPC.
- p=config/'plugins/bar/workspaces/Workspaces.qml';s=p.read_text().replace('outputScreen ? Hyprland.monitorFor(outputScreen) : null','outputScreen ? outputScreen.monitor : null');s=s.replace('Hyprland.workspaces.values', '[{id:1,name:"1"},{id:2,name:"2"}]').replace('id: root', 'id: root; objectName: "workspaceStrip"; property string dispatched: ""; function dispatchCapture(value) { dispatched = value }',1).replace('Hyprland.dispatch(', 'root.dispatchCapture(');p.write_text(s)
+ # Share one fake Hyprland adapter. Preserve the fleet's startup calls and
+ # the strip's real model, property bindings, delegates and click routing.
+ (config/'ipc').mkdir()
+ (config/'ipc/qmldir').write_text('singleton Hyprland 1.0 Hyprland.qml\n')
+ shutil.copyfile(Path(__file__).with_name('Hyprland.qml'),config/'ipc/Hyprland.qml')
+ p=config/'components/bar/BarFleet.qml'
+ s=p.read_text().replace('import Quickshell.Hyprland','import "../../ipc"')
+ s=s.replace('screen: modelData','outputScreen: modelData\n            implicitWidth: modelData.width\n            implicitHeight: modelData.height')
+ p.write_text(s.replace('    IdleInhibitor { enabled: Services.Caffeine.requested && !!root.mainBar; window: root.mainBar }',''))
+ p=config/'plugins/bar/workspaces/Workspaces.qml'
+ s=p.read_text().replace('import Quickshell.Hyprland','import "../../../ipc"')
+ p.write_text(s.replace('id: root', 'id: root; objectName: "workspaceStrip"',1))
  p=config/'components/hub/HubWindow.qml';s=p.read_text().replace('PanelWindow {','FloatingWindow {\n    implicitWidth: 1920; implicitHeight: 1080',1).replace('screen: Services.SurfaceOrigin.hubTarget()', 'property var routedScreen: Services.SurfaceOrigin.hubTarget()')
  # Offscreen protocol fixture; native keyboard delivery remains an operator gate.
  s = s.replace('HyprlandFocusGrab {', 'QtObject {\n        signal cleared()\n        property var windows\n        property bool active')

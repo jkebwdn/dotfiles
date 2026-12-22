@@ -39,6 +39,7 @@ per output. External service state is not serialized into Settings.
 | --- | --- | --- | --- |
 | `shell.qml` | Lifetime root, BarFleet, Hub, toast hosts | None | Quickshell configuration load |
 | `components/bar/BarFleet`, `OutputPolicy`, `SurfaceOrigin` | Enabled outputs, main output, invocation-time routing | Bar preferences only; screen objects are runtime | Quickshell screens / Hyprland focus |
+| `plugins/bar/workspaces/Workspaces`, `WorkspaceModel` | Same sorted numeric list on each Bar, active pill from that output's monitor | No separate inventory or persistence | [Quickshell owns initial enumeration and updates](../quickshell-reference.md#workspace-startup) through Hyprland |
 | `MenuController`, shared/anchored surface components | Selection, back stack, geometry and dismissal | Runtime only | Bar click / IPC / CC navigation |
 | `Hub`, `SettingsWindowState` | One utility host, retained Settings session and preview | Runtime selection/drafts | Hub shortcuts / utility links |
 | `Settings`, `settings/SettingsStore`, schema/migrations and disk helper | Canonical preference validation, draft/save/conflict handling | Local untracked settings.json, backups/locks | Explicit edits; defaults and migrations on read |

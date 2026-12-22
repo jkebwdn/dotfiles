@@ -88,6 +88,15 @@ with tempfile.TemporaryDirectory(prefix='magi-roundness-equivalence-') as tempor
                     # A new Settings help glyph has no effect on existing runtime roles.
                     checked += 1; settings_resources.append(str(rel))
                     continue
+                if str(rel) == prefix+'components/bar/BarFleet.qml':
+                    # Only the startup request changed. Still compare the whole fleet.
+                    expected = expected.replace(
+                        b'    Component.onCompleted: { syncOutputs(); Hyprland.refreshWorkspaces() }',
+                        b"    // A QML refresh can pre-empt Quickshell's initial workspace enumeration.\n"
+                        b'    Component.onCompleted: syncOutputs()')
+                    assert expected == after.read_bytes(), rel
+                    checked += 1
+                    continue
                 if str(rel).startswith(prefix) and before.suffix=='.qml':
                     expected=expected.replace(b'radius("action",',b'radius("surface",')
                     if before.name=='ValueSlider.qml':expected=expected.replace(b'radius("slider",',b'radius("surface",')
