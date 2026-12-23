@@ -17,13 +17,13 @@ function render(ctx)
     local network = look.wifiBar(ctx, wifiState)
     network.onPress = selectPanel("wifi")
     network.onClick = ui.popout
-    network.help = wifiState.help or omniwm.l10n("Wi-Fi")
+    network.help = wifiState.help or "Wi-Fi"
 
     local sound = look.volumeBar(ctx, audio.state(ctx))
     sound.onPress = selectPanel("volume")
     sound.onClick = ui.popout
     sound.onScroll = audio.scroll
-    sound.help = omniwm.l10n("Volume")
+    sound.help = "Volume"
 
     return ui.row{ gap = 0,
         ui.row{ h = t.controlHeight, pad = t.statusPad, gap = t.statusGap,

@@ -20,6 +20,7 @@ return {
     },
     borders = {
         enabled = true,
+        aboveWindows = true,
         width = 2,
         color = { red = 0.655, green = 0.753, blue = 0.502, alpha = 1 },
         darkColor = { red = 0.655, green = 0.753, blue = 0.502, alpha = 1 },

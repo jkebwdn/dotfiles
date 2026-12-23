@@ -1,12 +1,12 @@
 # Mac mini desktop
 
-[OmniWM v0.9.0](https://github.com/OmniNull/OmniWM/releases/tag/v0.9.0) is the baseline for the window manager and the bundled OmniShell desktop interface. OmniWM handles Dwindle tiling, workspace navigation, window rules, and shortcuts. The user-owned `magi` profile uses Everforest Dark Hard and takes its design cues from MAGI.
+[OmniWM v0.9.6](https://github.com/OmniNull/OmniWM/releases/tag/v0.9.6) is the baseline for the window manager and the bundled OmniShell desktop interface. OmniWM handles Dwindle tiling, workspace navigation, window rules, and shortcuts. The user-owned `magi` profile uses Everforest Dark Hard and takes its design cues from MAGI.
 
 ## Accepted desktop
 
 - **Menu Anywhere** opens with `⌘⌥M`. OmniWM's default `⌃⌥M` also works.
 - The full-width bar is 30 pt high. Its 24 pt clock, workspace and status containers sit 16 pt below the screen top. Tiled windows begin 72 pt from the top, leaving 32 pt below the containers. Side and bottom gaps are 32 pt, and inner gaps are 16 pt.
-- The three containers share opaque Everforest BG2 (`#374145`). Clock text and status icons use `#D3C6AA`. The active workspace marker and focus border use `#A7C080`.
+- The three containers share opaque Everforest BG2 (`#374145`). Clock text and status icons use `#D3C6AA`. The active workspace marker and focus border use `#A7C080`. The focus border draws above the window.
 
 ## Configuration
 
@@ -39,6 +39,8 @@ Enable native startup in **OmniWM → Settings → General → Startup → Start
 ## Development checks
 
 Use the API definitions and bundled widget source from the installed stable release. While OmniWM is running, check the profile, widget status, and effective geometry.
+
+OmniWM 0.9.5 removed `omniwm.l10n`. Use plain English for custom widget labels and retain state-dependent help from the bundled Wi-Fi helper.
 
 ```sh
 omniwmctl ping
