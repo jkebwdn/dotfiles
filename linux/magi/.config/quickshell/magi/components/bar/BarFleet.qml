@@ -18,7 +18,8 @@ Scope {
     readonly property var presentations: variants.instances
     function syncOutputs() { mainScreen = Policy.main(eligibleScreens, mainScreen, focusedMonitor ? focusedMonitor.name : "") }
     onScreensChanged: syncOutputs()
-    Component.onCompleted: { syncOutputs(); Hyprland.refreshWorkspaces() }
+    // A QML refresh can pre-empt Quickshell's initial workspace enumeration.
+    Component.onCompleted: syncOutputs()
     function barFor(screen) { return presentations.find(bar => bar.outputScreen === screen) || null }
     function openFromShortcut(view) {
         const target = view === "tray" ? mainBar : barFor(Services.SurfaceOrigin.shortcutTarget())

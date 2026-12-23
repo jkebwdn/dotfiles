@@ -57,6 +57,27 @@ in code. Keep local preferences, backups, managed assets and generated state
 separately backed up. Native lock and managed Hypridle need separate provisioning;
 Stow alone does not install those services. See [ownership](magi/docs/generated-state.md).
 
+## Quickshell and Qt updates
+
+After a full Arch upgrade, run `quickshell --private-check-compat` before
+restarting MAGI. If the build and runtime Qt versions differ, check
+[Arch Extra](https://archlinux.org/packages/extra/x86_64/quickshell/) for a
+matching rebuild first. Avoid partial upgrades and Qt downgrades.
+
+The T15g fallback for Qt 6.12.1 is a local `quickshell 0.3.2-1.1` package
+from [Arch's 0.3.2-1 recipe](https://gitlab.archlinux.org/archlinux/packaging/packages/quickshell/-/tree/341378af3c7a59abd642842b61a2831f89220ae9)
+with only `pkgrel` changed. Keep the signed original for rollback, test the
+rebuilt package against the installed Qt libraries, install with `pacman -U`
+and repeat the check. The original build targets Qt 6.12.0, so rolling back
+the package alone restores the mismatch. Leave Quickshell unpinned so a newer
+official release (e.g. `0.3.2-2`) replaces the local build during a normal
+`pacman -Syu`. Recheck compatibility before restarting the unlocked session's
+MAGI instance.
+
+If only the active workspace appears after startup, compare the strip with
+`hyprctl -j workspaces` and `hyprctl -j monitors` before reloading or creating
+a workspace. Either action can mask a [cold-start regression](magi/docs/testing.md#workspace-initialisation).
+
 ## ChatGPT on Wayland
 
 Follow [OpenAI's Arch Linux installation instructions](https://learn.chatgpt.com/docs/linux/linux-app).

@@ -7,6 +7,28 @@ acceptance are summarized in [current architecture](architecture/current-system.
 and [post-0.57 consolidation](review/post-057-consolidation.md). No new Quickshell API
 or QML presentation change is introduced by this consolidation.
 
+## Workspace startup
+
+Inspected 2026-12-18 on Hyprland 0.57.2 and Quickshell 0.3.2-1.1 (Qt 6.12.1).
+In v0.3.2 the [QML refresh](https://raw.githubusercontent.com/quickshell-mirror/quickshell/v0.3.2/src/wayland/hyprland/ipc/qml.cpp)
+can only update known workspaces. The [IPC connection](https://github.com/quickshell-mirror/quickshell/blob/v0.3.2/src/wayland/hyprland/ipc/connection.cpp)
+requests a full inventory after `j/status`. An in-flight workspace request
+drops a second request, even when the second would allow creation.
+
+The affected startup issued `j/workspaces` before `j/monitors` and parsed it
+before the monitor and client records populated the model. The active monitor
+supplied workspace 4's address. Clients supplied names for 1–3 with no
+addresses, leaving their [reactive IDs](https://github.com/quickshell-mirror/quickshell/blob/v0.3.2/src/wayland/hyprland/ipc/workspace.cpp)
+at −1. The original reload callback or a workspace creation event could then
+refresh those known objects by name and fill in the missing addresses.
+
+Leave enumeration to Quickshell. `BarFleet` synchronises outputs only.
+`Workspaces.qml` follows model membership and each object's ID and name.
+Whichever arrives last completes the filter. Named and special entries
+stay out of the strip. The monitor's active workspace determines highlighting
+independently of keyboard focus. Recheck [cold starts](testing.md#workspace-initialisation)
+when changing this path or the IPC implementation.
+
 ## Phase 14B — Audio routing and inline Tray toggle (2026-10-27)
 
 Audio provides output/input selection, grouped application volumes, shared sliders,

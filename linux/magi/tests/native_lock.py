@@ -26,6 +26,8 @@ BASELINE = '4a26d6232c97266f011355b8fb932f8e0436c0e6'
 # See docs/review/lock-screen-themes.md; host-final log recorded there.
 # Any subsequent native source change must earn a new host audit.
 AUDITED_NATIVE = {
+    # d3e89f9 corrected historical deployment guidance only.
+    'README.md': 'c936cc1706ac8fe4a197f79b1ea89851b765c1c795bf3941ffb363e96dfc194c',
     'CMakeLists.txt': '29c9162bc3ec3f119ccf908f43c5796d823bf2c05fc3f95c5ec0b55209ad5898',
     'fingerprint/broker.cpp': 'b4c93a698143a3f44a471534db741ec67461b9a2700262b4987f4ba84e8dc3c8',
     'fingerprint/broker.hpp': '97722860983b092ad7ba6a72c47fce96123a80bcc5de14db04dd0565ad7baee8',

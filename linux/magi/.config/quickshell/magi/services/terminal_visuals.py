@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Guarded launch consumers; never edit user config or published generations."""
+"""Guarded CAVA launch; never edit user config or published generations."""
 import configparser
-import json
 import os
 from pathlib import Path
 import re
@@ -9,17 +8,11 @@ import shutil
 import sys
 
 sys.dont_write_bytecode = True
-SPLASH_THEMES = ('ocean', 'matrix', 'starlight', 'fire', 'monochrome')
 
 
-def validate_payload(target, text):
+def validate_payload(text):
     if '\0' in text:
         raise ValueError('NUL in colour payload')
-    if target == 'ascii-splash':
-        value = json.loads(text)
-        if not isinstance(value, dict) or set(value) != {'theme'} or value['theme'] not in SPLASH_THEMES:
-            raise ValueError('Unsupported ascii-splash theme payload')
-        return value['theme']
     parser = configparser.ConfigParser(interpolation=None, inline_comment_prefixes=(';',))
     parser.read_string(text)
     keys = {'background', 'foreground', 'gradient', 'gradient_count'} | {f'gradient_color_{n}' for n in range(1, 7)}
@@ -45,44 +38,33 @@ def cava_config(original, colors):
     return ''.join(output).rstrip('\n')+'\n\n'+colors
 
 
-def explicit_override(target, args):
-    if target == 'cava':
-        return bool(args)  # Custom -p, help and version retain unmodified native semantics.
-    # Shared presets contain their own theme. Informational/subcommands are untouched.
-    return any(a in ('play','share','watch','--help','-h','--version','-V','--theme','-t') or
-               a.startswith('--theme=') or (a.startswith('-t') and len(a)>2) for a in args)
-
-
 def main(argv):
     target, *args = argv
-    if target not in ('cava','ascii-splash'):
+    if target != 'cava':
         raise ValueError('Unknown terminal visual target')
-    binary = shutil.which('cava') if target == 'cava' else (shutil.which('splash') or shutil.which('ascii-splash'))
+    binary = shutil.which('cava')
     if not binary:
         print('MAGI: application not installed: '+target, file=sys.stderr)
         return 127
     config = Path(os.environ.get('XDG_CONFIG_HOME', Path.home()/'.config'))
     data = Path(os.environ.get('XDG_DATA_HOME', Path.home()/'.local/share'))
-    name = 'colors.ini' if target == 'cava' else 'theme.json'
-    payload = data/'magi/theme-orchestrator'/target/'current'/name
-    if not explicit_override(target, args) and payload.is_file():
+    payload = data/'magi/theme-orchestrator/cava/current/colors.ini'
+    # Explicit arguments, including custom -p, retain native CAVA semantics.
+    if not args and payload.is_file():
         fd = None
         try:
             text = payload.read_text()
-            value = validate_payload(target, text)
-            if target == 'ascii-splash':
-                args += ['--theme', value]
-            else:
-                source = config/'cava/config'
-                original = source.read_text() if source.exists() else ''
-                merged = cava_config(original, text).encode()
-                # Anonymous launch-only snapshot: no persistent generated config,
-                # cleanup worker, polling, subprocess supervisor or second writer.
-                fd = os.memfd_create('magi-cava-config', os.MFD_CLOEXEC)
-                with os.fdopen(os.dup(fd), 'wb') as stream:
-                    stream.write(merged)
-                os.set_inheritable(fd, True)
-                args = ['-p', f'/proc/self/fd/{fd}']
+            validate_payload(text)
+            source = config/'cava/config'
+            original = source.read_text() if source.exists() else ''
+            merged = cava_config(original, text).encode()
+            # Anonymous launch-only snapshot: no persistent generated config,
+            # cleanup worker, polling, subprocess supervisor or second writer.
+            fd = os.memfd_create('magi-cava-config', os.MFD_CLOEXEC)
+            with os.fdopen(os.dup(fd), 'wb') as stream:
+                stream.write(merged)
+            os.set_inheritable(fd, True)
+            args = ['-p', f'/proc/self/fd/{fd}']
         except (OSError, ValueError, configparser.Error):
             if fd is not None:
                 os.close(fd)

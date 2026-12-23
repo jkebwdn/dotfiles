@@ -1,5 +1,11 @@
 # Terminal visuals integration
 
+As of 2026-12-18, CAVA is the only optional visualizer target. Its six-stop
+gradient, Bash hook and explicit-argument bypass remain in effect. The earlier
+ascii-splash mapping and acceptance below are historical. See [decisions](../decisions.md).
+
+## Historical review
+
 Audited 2026-10-29 against production `7e050c9`. Settings schema remains 22.
 
 ## Installed application audit and decision

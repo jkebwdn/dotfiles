@@ -38,7 +38,7 @@ Bluetooth pairing support, the curated lock themes and internal designer, and th
 - [Native lock and fingerprint acceptance](review/lock-fingerprint-production.md)
 - [Settings recovery and retention](../README.md#settings-recovery)
 - [Curated lock screen themes](review/lock-screen-themes.md)
-- [CAVA/ascii-splash support and ownership](review/terminal-visuals.md)
+- [CAVA support and terminal visual history](review/terminal-visuals.md)
 - [Animated terminal fetch](terminal-fetch.md)
 - [Keybindings and IPC](keybindings.md)
 - [Testing](testing.md) and [current environment limits](known-warnings.md)

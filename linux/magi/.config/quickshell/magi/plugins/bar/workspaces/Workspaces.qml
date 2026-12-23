@@ -12,7 +12,10 @@ Rectangle {
     readonly property var outputMonitor: !preview && outputScreen ? Hyprland.monitorFor(outputScreen) : null
     readonly property var activeWorkspace: outputMonitor ? outputMonitor.activeWorkspace : null
     // One continuous workspace chip, styled by MAGI's active palette.
-    color: MagiTheme.Theme.surfaceBackground(MagiTheme.Theme.surface)
+    color: MagiTheme.Theme.statusPillBackground
+    readonly property color inactiveInk: color.a === 0 || MagiTheme.Theme.barVisual.statusPills.role === "surface"
+        ? MagiTheme.Theme.muted
+        : MagiTheme.Theme.legibleInk(Qt.tint(MagiTheme.Theme.surface, color), MagiTheme.Theme.muted)
     radius: MagiTheme.Theme.workspacePillRadius
 
     implicitWidth: workspaceRow.implicitWidth
@@ -61,7 +64,7 @@ Rectangle {
 
                     color: workspace.isActive
                         ? MagiTheme.Theme.accentText
-                        : MagiTheme.Theme.muted
+                        : mouseArea.containsMouse ? MagiTheme.Theme.muted : root.inactiveInk
 
                     font.family: MagiTheme.Theme.fontFamily
                     font.pixelSize: 12

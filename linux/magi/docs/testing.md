@@ -19,6 +19,29 @@ regression coverage, not frozen historical UI contracts. Preserve old-schema
 migration inputs; current-output assertions use current defaults and the independent
 `tests/settings/expected-current.cjs` expectation helper.
 
+### Workspace initialisation
+
+Run `--only phase10b/run --only visual/state`. The offscreen fleet shares a
+Hyprland test adapter. It exercises overlapping startup requests, both metadata
+orders, repeat notifications, removal, renaming and output changes with the
+production strip. `phase14a/fleet`, `phase10c1/run` and `displays/run` share
+the fleet harness.
+
+For native acceptance compare each enabled strip with a stable snapshot of
+`hyprctl -j workspaces` (positive IDs and numeric names, sorted by ID) and
+the corresponding active ID from `hyprctl -j monitors`. Include multiple
+occupied workspaces. Start fresh isolated Quickshell processes with the real
+Hyprland adapter and no production service owners. Check reload separately.
+A reload or workspace creation can mask the cold-start failure.
+
+### Workspace colours
+
+`phase10b/run` compares the real strip on simulated outputs with clock, date
+and the Settings presenter. It exercises Nord and One Light, custom role,
+contrast, managed and local opacity, disabled backgrounds, isolated item shades,
+reset, dimensions and active transitions. `phase12g/run` checks the shared
+surface and blur bindings. Keep the independent cold-start tests above.
+
 ## Complete offline matrix
 
 ```sh
@@ -75,8 +98,8 @@ full workstation/plugin behavior still require the operator smoke gate.
 `runtime-visual/run:quality.qml` covers Phase 16 keyboard/focus rendering, Wi-Fi
 accessible labels and notification idle/expiry lifecycle without a live notification bus.
 
-`theme-orchestrator/visuals` covers optional CAVA/ascii-splash discovery, all 26
-palette payloads, native parser/theme validation when installed, guarded launch
+`theme-orchestrator/visuals` covers optional CAVA discovery, the sole Bash hook,
+retired-target rejection, all 26 gradients, native parser validation when installed, launch
 fallbacks and behavior/source preservation across enrollment round-trips.
 
 `fetch/run` covers the read-only animated terminal fetch, deterministic geometry
@@ -198,6 +221,17 @@ The operator's actual six-frame GIF also passes an isolated Qt render/loop check
 The operator accepted the revised GIF artwork and tests on 2026-11-09. This
 operator acceptance is separate from the automated results above; physical
 multi-output and native CPU measurements are not claimed.
+
+## Image picker lifecycle
+
+Run `settings/image-picker`, `settings/assets`, `runtime-visual/run:bar-image.qml`
+and `runtime-visual/run:controlcentre-image.qml`. The picker case uses real Qt
+windows, including destruction during selection and an accepted import, a
+second cold process and byte checks. The Bar case swaps two animated assets
+across preview and outputs, replaces static artwork and clears the loader.
+WebP coverage depends on Qt reader support. For native review use private
+Settings and assets, cancel, recreate the host, reopen both pickers and
+check continuing animation, transparency and replacement after closing Settings.
 
 ## Hub focus, picker and Settings cards candidate
 

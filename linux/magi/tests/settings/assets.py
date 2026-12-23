@@ -5,7 +5,7 @@ import importlib.util
 import os
 from pathlib import Path
 import tempfile
-from PyQt6.QtGui import QImage, QColor
+from PyQt6.QtGui import QImage, QColor, QImageReader
 
 root = Path(__file__).resolve().parents[2]
 source = root / '.config/quickshell/magi/services/assets.py'
@@ -37,6 +37,15 @@ with tempfile.TemporaryDirectory(prefix='magi-assets-') as temporary:
     result = assets.import_bar_image(str(static))
     assert result['asset']['bounds'] == [3, 4, 1, 1]
     assert Path(result['url'][7:]).read_bytes() == static.read_bytes(), 'partial alpha is unchanged'
+    for ext in ('jpg', 'webp'):
+        photo = stage / f'photo.{ext}'
+        if ext == 'webp' and b'webp' not in QImageReader.supportedImageFormats():
+            print('Static WebP unavailable in this Qt installation')
+            continue
+        assert frame.save(str(photo))
+        imported_photo = assets.import_bar_image(str(photo))
+        assert imported_photo['assetId'].endswith('.' + ext)
+        assert Path(imported_photo['url'][7:]).read_bytes() == photo.read_bytes()
     decoration = assets.perform({'op':'decoration-image','url':static.as_uri()})
     assert decoration['asset']['bounds'] == result['asset']['bounds']
     assert decoration['asset']['id'].startswith('decoration-image:')

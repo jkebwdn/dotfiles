@@ -20,8 +20,18 @@ ShellRoot {
         statusContent: Component { Item { implicitWidth: 120; implicitHeight: 28 } }
     }
     Timer {
-        interval: 500; running: true; repeat: true
+        // The two opening animations can finish on different frames. Wait for
+        // the actual Control Centre before navigating away, with a hard limit.
+        property double openDeadline: 0
+        interval: test.step === 1 ? 25 : 500
+        running: true
+        repeat: true
         onTriggered: {
+            if (test.step === 1) {
+                const ready = surface.interactive && surface.displayedModule === registry.modules.controlcentre
+                if (!ready && Date.now() < openDeadline) return
+                test.check(ready && Date.now() <= openDeadline, "Control Centre interactive within 2 seconds")
+            }
             switch (test.step++) {
             case 0:
                 test.originalWifi = registry.modules.wifi
@@ -39,6 +49,7 @@ ShellRoot {
                     "connected Bluetooth remains compact and icon-only")
                 test.check(registry.modules.bluetooth.connectedName === "AirPods",
                     "connected-device name remains available to detail view")
+                openDeadline = Date.now() + 2000
                 Services.MenuController.open("controlcentre")
                 break
             case 1:

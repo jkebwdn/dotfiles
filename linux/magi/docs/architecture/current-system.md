@@ -39,6 +39,7 @@ per output. External service state is not serialized into Settings.
 | --- | --- | --- | --- |
 | `shell.qml` | Lifetime root, BarFleet, Hub, toast hosts | None | Quickshell configuration load |
 | `components/bar/BarFleet`, `OutputPolicy`, `SurfaceOrigin` | Enabled outputs, main output, invocation-time routing | Bar preferences only; screen objects are runtime | Quickshell screens / Hyprland focus |
+| `plugins/bar/workspaces/Workspaces`, `WorkspaceModel` | Same sorted numeric list on each Bar, active pill from that output's monitor | No separate inventory or persistence | [Quickshell owns initial enumeration and updates](../quickshell-reference.md#workspace-startup) through Hyprland |
 | `MenuController`, shared/anchored surface components | Selection, back stack, geometry and dismissal | Runtime only | Bar click / IPC / CC navigation |
 | `Hub`, `SettingsWindowState` | One utility host, retained Settings session and preview | Runtime selection/drafts | Hub shortcuts / utility links |
 | `Settings`, `settings/SettingsStore`, schema/migrations and disk helper | Canonical preference validation, draft/save/conflict handling | Local untracked settings.json, backups/locks | Explicit edits; defaults and migrations on read |
@@ -64,11 +65,10 @@ per output. External service state is not serialized into Settings.
 | `LockAuxiliary`, `lock_auxiliary.py` | Display-only weather/media snapshots | Private auxiliary state and bounded artwork cache | Shell publisher; native lock consumes snapshots |
 | `native/lock` | Session lock ownership, native input, credential lifetime, PAM outcome | Deployed package and runtime lock state | Native owner alone authorizes unlock; QML cannot |
 
-Optional terminal visuals use the same publisher and activation coordinator.
-CAVA receives generated semantic colours via an anonymous launch configuration;
-ascii-splash receives a nearest built-in theme argument. Guarded static Bash hooks
-leave behavioral config untouched, with next-launch semantics and missing-state
-fallback. Neither app is a dependency. See [support details](../review/terminal-visuals.md).
+The optional CAVA target uses the same publisher and activation coordinator.
+Its guarded Bash hook combines generated semantic colours with the user's settings
+in an anonymous launch configuration. Missing colour data or explicit arguments
+preserve native launch behaviour. See [support details](../review/terminal-visuals.md).
 
 ## Current interaction contracts
 
@@ -194,7 +194,7 @@ Native readback confirms unchanged 4K/60 Hz/scale 2, zero config errors and Live
 activation. The earlier monitor audit remains evidence, not a live dependency.
 
 Theme targets are MAGI, Hyprland borders, Ghostty, GTK/Thunar, Zen, Yazi/yatline,
-Neovim, Starship, Fastfetch, btop, CAVA and ascii-splash. Both border activation and
+Neovim, Starship, Fastfetch, btop and CAVA. Both border activation and
 the independent appearance/blur controls accept audited stable Hyprland 0.56/0.57
 Lua releases, with instance/configuration/readback guards and fail-closed unknown
 versions. Current generation/publication errors take precedence over an older
@@ -231,8 +231,10 @@ signal dismisses the Hub; mapped keyboard policy is OnDemand, hidden is None.
 Selector and content share one registered window. Settings/Notifications keep their
 on-demand lifecycle, and search/query behavior is unchanged. Native Hub focus
 acceptance and picker/card review passed on 2026-11-10. The retained
-Settings image picker explicitly parents Qt's in-window file
-dialog; shared SettingsSection cards add hierarchy without changing navigation,
+Settings image picker owns pending asset imports. Each Qt in-window dialog
+belongs to the requesting backing window and can only be reopened on that
+same window. See [picker lifetime](../decisions.md#settings-image-picker-lifetime).
+Shared SettingsSection cards add hierarchy without changing navigation,
 schema, asset storage or theme semantics.
 
 ## Custom Image Bar
@@ -285,7 +287,9 @@ is superseded by the explicitly approved default model, not silently renamed.
 Bar uses one contextual page, with separate Layout/Available cards, the selected
 item inspector immediately below Available items, Behaviour, Roundness and persistent
 Global options. Global Bar background and Status items use collapsed disclosures,
-in that order. Nullable item backgrounds
+in that order. Inactive workspaces and the preview share the status background
+through `Theme.statusPillBackground`. Active and hovered cells keep their own
+fills. The workspace override is radius-only. Nullable item backgrounds
 use explicit inheritance toggles; accent foregrounds retain their non-null role
 semantics. Appearance's shared surface slider has no inheritance UI; its existing
 null fallback remains untouched until deliberate editing. Wallpaper scans on page

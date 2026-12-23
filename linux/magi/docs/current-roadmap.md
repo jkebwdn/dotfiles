@@ -7,7 +7,7 @@ behaviour are unchanged. No Pass 4 is authorised.
 
 Production includes the Bar/multi-output policy, Hub utilities, Control Centre and
 Settings ownership, shared tray/audio services, generic Bluetooth pairing/Agent1,
-detached application launching, wallpaper, Theme Orchestrator, terminal visuals and
+detached application launching, wallpaper, Theme Orchestrator, optional CAVA colours and
 NERV fetch. Curated lock themes and production fingerprint/password unlock are
 accepted, including internal suspend/resume. The internal designer remains available
 only through its developer gate. Greeter is not on the active roadmap; TTY login stays.
@@ -19,6 +19,14 @@ experiments are rejected history, not planned architecture.
 
 Canonical configuration placement and native readback passed. Preserve Settings,
 monitor behaviour and installed packages. Earlier approvals were phase-specific.
+
+Native acceptance on 2026-12-22 confirmed [workspace enumeration](quickshell-reference.md#workspace-startup)
+on a cold start without a reload. All three numbered labels were present in the
+first sample. The settled strip highlighted workspace 3, matching Hyprland.
+
+The [window-scoped image pickers](decisions.md#settings-image-picker-lifetime)
+and [shared inactive workspace background](testing.md#workspace-colours)
+passed private review and live acceptance.
 
 Remaining decisions are bounded by evidence:
 

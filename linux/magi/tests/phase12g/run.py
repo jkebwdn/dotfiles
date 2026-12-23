@@ -135,7 +135,12 @@ assert(count==1 and effect.enabled==false and effect.no_blur==true)
   self.assertIn('Qt.alpha(base, transparency.backgroundOpacity)',theme)
   sites=['components/hub/HubSurface.qml','components/hub/HubSelector.qml','components/notifications/NotificationCard.qml','components/bar/SharedStatusSurface.qml','components/bar/menu/AnchoredPopupHost.qml','components/bar/menu/CombinedMenuHost.qml','plugins/bar/workspaces/Workspaces.qml']
   for site in sites:
-   code=(root/site).read_text();self.assertIn('surfaceBackground(',code)
+   code=(root/site).read_text()
+   if site=='plugins/bar/workspaces/Workspaces.qml':
+    self.assertIn('color: MagiTheme.Theme.statusPillBackground',code)
+    self.assertRegex(theme,r'statusPillBackground: barVisual\.statusPills\.enabled\s+\? surfaceBackground\(Qt\.alpha\(roles\[barVisual\.statusPills\.role\], barVisual\.statusPills\.opacity\)\) : "transparent"')
+    self.assertIn('MagiTheme.Theme.statusPillBackground.a > 0',(root/'components/bar/Bar.qml').read_text())
+   else:self.assertIn('surfaceBackground(',code)
    self.assertNotRegex(code,r'(?m)^\s*opacity:.*(?:backgroundOpacity|transparency|applicationAppearance)')
   for site in ['components/bar/Bar.qml','components/hub/HubWindow.qml','components/notifications/ToastHost.qml','components/bar/menu/AnchoredPopupHost.qml']:
    code=(root/site).read_text();self.assertIn('BackgroundEffect.blurRegion:',code)
