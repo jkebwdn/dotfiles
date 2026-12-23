@@ -16,6 +16,10 @@ The panel uses the local macOS account picture, shows Wi-Fi and Bluetooth state,
 
 The initial Control Centre is visually accepted. Playback controls still await validation with an active media session.
 
+## Calendar
+
+Click the time/date container to toggle the calendar below the clock. The grid starts on Monday and highlights today in green. Use the arrows to browse months, **Today** to return to the current month, and **Calendar** to open the macOS app. The popout uses the local date and does not access calendar accounts or events.
+
 ## Configuration
 
 Paths are relative to `omniwm/.config/omniwm/`.
@@ -26,11 +30,12 @@ Paths are relative to `omniwm/.config/omniwm/`.
 | `init.luau` | Global shortcuts and Dwindle split rotation |
 | `shell/shell.luau` | Selects the `magi` profile and applies its bar height and vertical offset |
 | `shell/magi/shell.luau` | Bar placement, widget options, and the Control Centre anchor |
-| `shell/magi/lib/look.luau` | Styling hooks for the clock, workspace markers, and status icons |
+| `shell/magi/lib/look.luau` | Shared styling for widgets and popout controls |
 | `shell/magi/lib/tokens.luau` | Shared geometry, spacing, typography, and semantic colors |
 | `shell/magi/themes/everforest-hard.luau` | Everforest Dark Hard palette for both appearance modes |
 | `shell/magi/widgets/status/init.luau` | Shared status container and its three popout buttons |
 | `shell/magi/widgets/control-centre/init.luau` | Control Centre popout using bundled providers and native commands |
+| `shell/magi/widgets/clock/init.luau` | Time/date container and local monthly calendar |
 
 ## Setup
 
@@ -58,3 +63,5 @@ omniwmctl query displays --format json
 ```
 
 For interaction changes, check the workspace marker, open Wi-Fi and volume independently, and verify volume adjustment. Open Control Centre from the status group and with `⌘⌃M`, check its network pages, and click outside to dismiss it. Use a Stow dry run to check link ownership before changing the package layout.
+
+For calendar changes, check navigation across December and January, February in leap and common years, the **Today** action, and opening the native Calendar app.

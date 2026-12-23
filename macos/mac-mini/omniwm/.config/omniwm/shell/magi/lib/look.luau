@@ -4,14 +4,6 @@ local t = require("./tokens")
 return require("./skin")({
     base = t.barHeight,
     size = { text = t.textSize, barSymbol = t.iconSize },
-    clockBar = function(_, _)
-        return ui.row{ gap = 0,
-            ui.box{ w = t.edgeSpacer, h = 1 },
-            ui.row{ h = t.controlHeight, pad = 9, radius = t.controlRadius, fill = t.controlFill,
-                ui.text{ text = os.date("%H:%M  •  %d/%m/%y"), size = t.textSize,
-                    weight = "medium", color = t.controlForeground } },
-        }
-    end,
     wifiBar = function(_, state)
         local name = "wifi"
         if state.wired then
