@@ -8,6 +8,14 @@
 - The full-width bar is 30 pt high. Its 24 pt clock, workspace and status containers sit 16 pt below the screen top. Tiled windows begin 72 pt from the top, leaving 32 pt below the containers. Side and bottom gaps are 32 pt, and inner gaps are 16 pt.
 - The three containers share opaque Everforest BG2 (`#374145`). Clock text and status icons use `#D3C6AA`. The active workspace marker and focus border use `#A7C080`. The focus border draws above the window.
 
+## Control Centre
+
+Click the sliders icon in the status group or press `⌘⌃M`. This keeps MAGI's M key and preserves `⌘⌥M` for Menu Anywhere. The Wi-Fi and volume icons still open their individual popouts.
+
+The panel uses the local macOS account picture, shows Wi-Fi and Bluetooth state, and provides volume, mute, Now Playing controls, and a System Settings shortcut. The network tiles open details. OmniWM needs Location access to show network names and scan or join Wi-Fi networks, and Bluetooth access to list paired devices. Click a paired device to connect or disconnect. Use System Settings for radio power and Focus/Do Not Disturb.
+
+The initial Control Centre is visually accepted. Playback controls still await validation with an active media session.
+
 ## Configuration
 
 Paths are relative to `omniwm/.config/omniwm/`.
@@ -17,11 +25,12 @@ Paths are relative to `omniwm/.config/omniwm/`.
 | `settings.luau` | Dwindle, four numbered workspaces, gaps, focus border, animations, and bar settings |
 | `init.luau` | Global shortcuts and Dwindle split rotation |
 | `shell/shell.luau` | Selects the `magi` profile and applies its bar height and vertical offset |
-| `shell/magi/shell.luau` | Clock, workspaces, and status placement and widget options |
+| `shell/magi/shell.luau` | Bar placement, widget options, and the Control Centre anchor |
 | `shell/magi/lib/look.luau` | Styling hooks for the clock, workspace markers, and status icons |
 | `shell/magi/lib/tokens.luau` | Shared geometry, spacing, typography, and semantic colors |
 | `shell/magi/themes/everforest-hard.luau` | Everforest Dark Hard palette for both appearance modes |
-| `shell/magi/widgets/status/init.luau` | Combined Wi-Fi and volume widget using bundled state and controls |
+| `shell/magi/widgets/status/init.luau` | Shared status container and its three popout buttons |
+| `shell/magi/widgets/control-centre/init.luau` | Control Centre popout using bundled providers and native commands |
 
 ## Setup
 
@@ -32,7 +41,7 @@ stow --simulate --verbose --no-folding --dir=macos/mac-mini --target="$HOME" omn
 stow --no-folding --dir=macos/mac-mini --target="$HOME" omniwm
 ```
 
-The eight files link into `~/.config/omniwm` individually so OmniWM can manage its own default shell, generated definitions, and state. If an existing file conflicts, inspect and compare it before applying Stow. The Settings GUI can expand the concise settings file, so check the diff and link after using it.
+The package files link into `~/.config/omniwm` individually so OmniWM can manage its own default shell, generated definitions, and state. If an existing file conflicts, inspect and compare it before applying Stow. The Settings GUI can expand the concise settings file, so check the diff and link after using it.
 
 Enable native startup in **OmniWM → Settings → General → Startup → Start at Login**. macOS manages the registration in **System Settings → General → Login Items & Extensions**.
 
@@ -48,4 +57,4 @@ omniwmctl query shell-widgets --format json
 omniwmctl query displays --format json
 ```
 
-For interaction changes, switch workspaces by mouse and keyboard and check the active marker. Open Wi-Fi and volume independently and verify volume adjustment. Use a Stow dry run to check link ownership before changing the package layout.
+For interaction changes, check the workspace marker, open Wi-Fi and volume independently, and verify volume adjustment. Open Control Centre from the status group and with `⌘⌃M`, check its network pages, and click outside to dismiss it. Use a Stow dry run to check link ownership before changing the package layout.

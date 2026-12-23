@@ -1,9 +1,9 @@
--- User-owned profile; the status group reuses bundled Wi-Fi and audio content.
+-- User-owned profile; Control Centre draws no bar content of its own.
 return {
     theme = "everforest-hard",
     leading = { "clock" },
     center = { "workspaces" },
-    trailing = { "status" },
+    trailing = { "control-centre", "status" },
     widgets = {
         workspaces = { indicator = "numbers", compact = true, occupiedBackground = false },
     },
